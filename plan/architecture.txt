@@ -1,0 +1,35 @@
+Baseline:       Preprocessing → CNN → BiLSTM → CTC
+Enhanced:       Preprocessing → CLAHE → CNN → BiLSTM → CTC
+
+Muharaf Dataset
+       │
+       ▼
+Data Preparation
+       │
+       ▼
+Image Preprocessing
+       │
+       ▼
+Contrast Enhancement (CLAHE)
+       │
+       ▼
+CNN Visual Feature Extractor
+       │
+       ▼
+Feature Map → Sequence
+       │
+       ▼
+2-Layer BiLSTM
+       │
+       ▼
+Character Classification
+       │
+       ▼
+CTC Decoding
+       │
+       ▼
+Arabic Text
+       │
+       ▼
+CER / WER / Exact Match
+
