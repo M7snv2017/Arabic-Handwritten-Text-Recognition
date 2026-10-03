@@ -1,0 +1,9 @@
+# 1- Define the ML application service
+
+# 2- Configure GPU access
+
+# 3- Mount dataset, checkpoints, and outputs
+
+# 4- Configure environment variables
+
+# 5- Manage the project container

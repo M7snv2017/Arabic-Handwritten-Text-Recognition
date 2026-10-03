@@ -1,0 +1,220 @@
+<?xml version="1.0" ?>
+<PcGts xmlns="http://schema.primaresearch.org/PAGE/gts/pagecontent/2019-07-15" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://schema.primaresearch.org/PAGE/gts/pagecontent/2019-07-15 http://schema.primaresearch.org/PAGE/gts/pagecontent/2019-07-15/pagecontent.xsd">
+  <Metadata>
+    <Creator>reen/submissions/scribeArabic/data_files/public/2015 5-03 El-Khouri_Letter to Jennie Jabaley from Lebanon Oct18 1960_1_tagged</Creator>
+    <Created>2024-06-05T16:37:56</Created>
+    <LastChange>2024-06-05T16:37:56</LastChange>
+    <MetadataItem type="other" value="taggingBy:Anupam Mijar"/>
+    <MetadataItem type="other" value="transcription_QA:Joseph Moukarzel"/>
+  </Metadata>
+  <Page imageFilename="2015 5-03 El-Khouri_Letter to Jennie Jabaley from Lebanon Oct18 1960_1.jpg" imageWidth="1806" imageHeight="2604">
+    <ReadingOrder>
+      <OrderedGroup id="region_order_0">
+        <OrderedGroupIndexed caption="record_0" continuation="false" id="reading_order_0_0" index="0">
+          <RegionRefIndexed regionRef="region_0" index="0"/>
+          <RegionRefIndexed regionRef="region_1" index="1"/>
+          <RegionRefIndexed regionRef="region_2" index="2"/>
+        </OrderedGroupIndexed>
+        <OrderedGroupIndexed caption="record_1" continuation="false" id="reading_order_0_1" index="1">
+          <RegionRefIndexed regionRef="region_4" index="0"/>
+          <RegionRefIndexed regionRef="region_3" index="1"/>
+        </OrderedGroupIndexed>
+      </OrderedGroup>
+    </ReadingOrder>
+    <TextRegion id="region_0" type="floating">
+      <Coords points="27,30 12,211 647,135 668,15 78,27 78,27"/>
+      <TextLine id="line_0" primaryLanguage="Arabic" production="handwritten-cursive" readingDirection="right-to-left" index="0">
+        <Coords points="27,30 12,211 647,135 668,15 78,27 78,27"/>
+        <TextEquiv>
+          <Unicode>لبنان في ١٧/١٠/١٩٦٠</Unicode>
+        </TextEquiv>
+        <UserDefined>
+          <UserAttribute name="center-line" value="669,64 649,67 629,70 610,73 590,76 570,79 551,82 531,85 370,93 350,95 331,98 311,100 150,101 130,103 110,105 90,106 71,108 51,110 31,111 12,113" description="Center line through polygon in reading direction"/>
+        </UserDefined>
+      </TextLine>
+    </TextRegion>
+    <TextRegion id="region_1" type="floating">
+      <Coords points="441,159 432,279 1456,270 1513,114 471,147 471,147"/>
+      <TextLine id="line_1" primaryLanguage="Arabic" production="handwritten-cursive" readingDirection="right-to-left" index="0">
+        <Coords points="441,159 432,279 1456,270 1513,114 471,147 471,147"/>
+        <TextEquiv>
+          <Unicode>الى حبييتي اجنني جبيلي المحترمه</Unicode>
+        </TextEquiv>
+        <UserDefined>
+          <UserAttribute name="center-line" value="1514,158 1494,164 1475,169 1456,173 1437,178 1418,183 1398,189 1379,193 1217,197 1198,198 1178,198 1159,199 997,201 978,201 959,200 940,200 786,209 767,208 748,208 729,208 566,207 547,207 528,207 509,207 489,207 470,207 451,206 432,206" description="Center line through polygon in reading direction"/>
+        </UserDefined>
+      </TextLine>
+    </TextRegion>
+    <TextRegion id="region_2" type="floating">
+      <Coords points="1152,319 1134,421 1474,436 1498,288 1194,313 1194,313"/>
+      <TextLine id="line_2" primaryLanguage="Arabic" production="handwritten-cursive" readingDirection="right-to-left" index="0">
+        <Coords points="1152,319 1134,421 1474,436 1498,288 1194,313 1194,313"/>
+        <TextEquiv>
+          <Unicode>تحية صادقه</Unicode>
+        </TextEquiv>
+        <UserDefined>
+          <UserAttribute name="center-line" value="1499,344 1482,347 1466,349 1449,352 1433,354 1417,357 1400,360 1384,362 1249,364 1232,364 1216,364 1199,364 1183,364 1166,364 1150,364 1134,364" description="Center line through polygon in reading direction"/>
+        </UserDefined>
+      </TextLine>
+    </TextRegion>
+    <TextRegion id="region_3" type="signature-mark">
+      <Coords points="66,2329 72,2495 135,2588 415,2597 481,2582 487,2353 493,2248 304,2200 105,2188 66,2230 66,2329"/>
+      <TextLine id="line_19" primaryLanguage="Arabic" production="handwritten-cursive" readingDirection="right-to-left" index="0">
+        <Coords points="210,2335 400,2362 478,2329 493,2248 304,2200 177,2200 105,2188 66,2230 66,2329 177,2338 177,2338"/>
+        <TextEquiv>
+          <Unicode>المرسلي لكي خالةي</Unicode>
+        </TextEquiv>
+        <UserDefined>
+          <UserAttribute name="center-line" value="494,2280 481,2282 468,2284 455,2287 442,2289 429,2291 416,2293 403,2295 294,2268 282,2272 269,2275 257,2278 154,2265 141,2265 129,2265 116,2265 103,2265 91,2264 78,2264 66,2264" description="Center line through polygon in reading direction"/>
+        </UserDefined>
+      </TextLine>
+      <TextLine id="line_20" primaryLanguage="Arabic" production="handwritten-cursive" readingDirection="right-to-left" index="1">
+        <Coords points="81,2371 72,2495 478,2480 487,2353 346,2359 117,2350 117,2350"/>
+        <TextEquiv>
+          <Unicode>ملفينا من ضهور</Unicode>
+        </TextEquiv>
+        <UserDefined>
+          <UserAttribute name="center-line" value="488,2408 469,2409 450,2410 432,2412 413,2413 394,2414 376,2415 357,2416 202,2417 183,2418 165,2419 146,2419 127,2420 109,2420 90,2421 72,2422" description="Center line through polygon in reading direction"/>
+        </UserDefined>
+      </TextLine>
+      <TextLine id="line_21" primaryLanguage="Arabic" production="handwritten-cursive" readingDirection="right-to-left" index="2">
+        <Coords points="159,2513 135,2588 415,2597 481,2582 478,2471 294,2477 183,2504 183,2504"/>
+        <TextEquiv>
+          <Unicode>الشوير</Unicode>
+        </TextEquiv>
+        <UserDefined>
+          <UserAttribute name="center-line" value="481,2533 465,2533 449,2533 434,2533 418,2534 402,2534 387,2534 371,2534 243,2533 228,2535 212,2538 197,2541 181,2544 166,2547 150,2549 135,2552" description="Center line through polygon in reading direction"/>
+        </UserDefined>
+      </TextLine>
+    </TextRegion>
+    <TextRegion id="region_4" type="paragraph">
+      <Coords points="57,1938 60,2061 117,2164 246,2203 893,2212 1480,2314 1745,2326 1751,2206 1739,1667 1736,1101 1682,608 1628,469 1155,415 797,394 204,337 147,349 87,367 27,460 54,933 60,1107 66,1225 90,1610 57,1938"/>
+      <TextLine id="line_5" primaryLanguage="Arabic" production="handwritten-cursive" readingDirection="right-to-left" index="0">
+        <Coords points="87,367 27,460 72,641 147,617 147,559 1622,574 1628,469 1155,415 797,394 608,391 346,400 204,337 147,349 147,349"/>
+        <TextEquiv>
+          <Unicode>من بعد السلام عليكم والسوال عنكم عساكم بخير انتم وعيالكم</Unicode>
+        </TextEquiv>
+        <UserDefined>
+          <UserAttribute name="center-line" value="1629,518 1599,517 1570,515 1541,514 1512,513 1483,511 1453,510 1424,508 1185,491 1157,490 1129,490 1101,489 870,478 841,477 812,477 783,476 544,474 516,474 488,475 460,475 230,459 201,463 172,467 143,471 114,475 85,479 56,483 27,487" description="Center line through polygon in reading direction"/>
+        </UserDefined>
+      </TextLine>
+      <TextLine id="line_6" primaryLanguage="Arabic" production="handwritten-cursive" readingDirection="right-to-left" index="1">
+        <Coords points="150,568 108,671 207,698 577,674 1643,734 1682,608 1390,571 933,586 556,562 346,541 276,574 186,550 186,550"/>
+        <TextEquiv>
+          <Unicode>وتحفا بكم كتابي هاذه وانتم هادين البال مع سلامة العيال</Unicode>
+        </TextEquiv>
+        <UserDefined>
+          <UserAttribute name="center-line" value="1683,662 1654,660 1625,658 1597,656 1568,654 1539,652 1511,650 1482,648 1250,643 1223,643 1195,643 1168,643 937,635 908,635 880,634 851,634 622,621 594,620 566,619 538,618 305,613 277,616 248,618 220,621 192,623 164,625 136,628 108,630" description="Center line through polygon in reading direction"/>
+        </UserDefined>
+      </TextLine>
+      <TextLine id="line_7" primaryLanguage="Arabic" production="handwritten-cursive" readingDirection="right-to-left" index="2">
+        <Coords points="141,788 948,860 1640,866 1691,731 1258,710 379,677 165,686 156,704"/>
+        <TextEquiv>
+          <Unicode>واذا تشرفتم بالسؤال عنا الحمدلله صحتنا جيده لم ينقص</Unicode>
+        </TextEquiv>
+        <UserDefined>
+          <UserAttribute name="center-line" value="1692,783 1663,784 1635,785 1607,786 1579,788 1551,789 1522,790 1494,791 1269,784 1242,783 1215,782 1188,782 957,781 929,780 901,779 873,778 647,758 619,757 591,756 563,756 337,738 309,738 281,739 253,739 225,740 197,741 169,741 141,742" description="Center line through polygon in reading direction"/>
+        </UserDefined>
+      </TextLine>
+      <TextLine id="line_8" primaryLanguage="Arabic" production="handwritten-cursive" readingDirection="right-to-left" index="3">
+        <Coords points="72,818 54,933 249,960 821,951 878,981 912,963 1128,981 1152,1026 1210,984 1709,972 1706,851 1372,854 1318,884 1258,851 924,872 568,833 382,821 282,803 114,812 114,812"/>
+        <TextEquiv>
+          <Unicode>علينا سوا مشاهدتكم فقط وبعد ارسلتى لنا بان مرادكم تحضرو</Unicode>
+        </TextEquiv>
+        <UserDefined>
+          <UserAttribute name="center-line" value="1709,908 1679,909 1649,910 1619,911 1589,912 1559,913 1530,914 1500,915 1257,919 1227,922 1198,925 1168,928 925,919 896,918 866,916 837,915 596,892 566,892 537,891 507,890 263,876 233,876 203,875 173,875 143,874 113,874 83,873 54,873" description="Center line through polygon in reading direction"/>
+        </UserDefined>
+      </TextLine>
+      <TextLine id="line_9" primaryLanguage="Arabic" production="handwritten-cursive" readingDirection="right-to-left" index="4">
+        <Coords points="159,969 144,1056 403,1071 451,1122 502,1089 1673,1104 1721,990 1216,981 1176,1026 1101,996 734,975 659,966 562,933 457,969 367,945 267,978 192,966 192,966"/>
+        <TextEquiv>
+          <Unicode>الى لبنان في الصفيه ونحنا لحد الأن بانتظاركم لأن اجاء</Unicode>
+        </TextEquiv>
+        <UserDefined>
+          <UserAttribute name="center-line" value="1722,1031 1693,1033 1665,1034 1637,1036 1609,1038 1581,1039 1552,1041 1524,1043 1289,1040 1261,1040 1233,1040 1205,1040 973,1041 946,1040 918,1039 891,1038 659,1020 631,1020 603,1020 575,1020 343,1015 315,1014 286,1012 258,1010 229,1008 201,1006 172,1004 144,1002" description="Center line through polygon in reading direction"/>
+        </UserDefined>
+      </TextLine>
+      <TextLine id="line_10" primaryLanguage="Arabic" production="handwritten-cursive" readingDirection="right-to-left" index="5">
+        <Coords points="60,1107 66,1225 532,1213 893,1234 933,1285 972,1228 1005,1285 1113,1252 1691,1246 1736,1101 1622,1113 1577,1164 1495,1158 1432,1113 978,1131 812,1110 665,1107 481,1116 421,1083 96,1092 96,1092"/>
+        <TextEquiv>
+          <Unicode>كثيرن من اللبنينه وانتم لم حضرتو فصرنا بانشغال بال </Unicode>
+        </TextEquiv>
+        <UserDefined>
+          <UserAttribute name="center-line" value="1737,1160 1706,1163 1676,1166 1645,1169 1615,1172 1585,1175 1554,1178 1524,1181 1274,1186 1244,1188 1215,1190 1185,1192 943,1193 913,1188 883,1183 853,1178 604,1160 574,1158 545,1156 515,1155 271,1151 241,1151 210,1151 180,1151 150,1151 120,1151 90,1151 60,1151" description="Center line through polygon in reading direction"/>
+        </UserDefined>
+      </TextLine>
+      <TextLine id="line_11" primaryLanguage="Arabic" production="handwritten-cursive" readingDirection="right-to-left" index="6">
+        <Coords points="111,1234 102,1315 397,1342 692,1372 752,1384 803,1363 1128,1372 1188,1399 1339,1381 1432,1381 1477,1441 1514,1378 1676,1369 1706,1273 1610,1267 1550,1237 1465,1249 1459,1297 1203,1267 1017,1291 903,1261 818,1237 728,1234 617,1255 541,1219 282,1225 150,1213 150,1213"/>
+        <TextEquiv>
+          <Unicode>من نحوكم ونخبركي على اخر الشهر مرادي اعمل عمليه</Unicode>
+        </TextEquiv>
+        <UserDefined>
+          <UserAttribute name="center-line" value="1707,1299 1678,1303 1649,1307 1620,1311 1591,1316 1562,1320 1534,1324 1505,1328 1268,1334 1240,1333 1213,1332 1185,1332 949,1315 920,1313 892,1311 863,1310 628,1296 599,1294 571,1291 542,1289 305,1277 276,1275 247,1272 218,1269 189,1267 160,1264 131,1262 102,1259" description="Center line through polygon in reading direction"/>
+        </UserDefined>
+      </TextLine>
+      <TextLine id="line_12" primaryLanguage="Arabic" production="handwritten-cursive" readingDirection="right-to-left" index="7">
+        <Coords points="105,1339 96,1444 186,1462 234,1480 316,1453 568,1505 734,1501 773,1517 809,1535 948,1505 1589,1526 1655,1517 1712,1414 1532,1393 1474,1426 1432,1384 1222,1399 912,1399 725,1402 674,1384 559,1366 418,1369 364,1336 240,1342 186,1321 141,1327 141,1327"/>
+        <TextEquiv>
+          <Unicode>الى عني الثانيه وادعو لنا بالنجاح واخبرني عن اخوالك لأن</Unicode>
+        </TextEquiv>
+        <UserDefined>
+          <UserAttribute name="center-line" value="1713,1454 1683,1454 1654,1454 1624,1454 1595,1453 1565,1453 1536,1453 1506,1453 1268,1451 1240,1452 1211,1452 1183,1453 946,1456 917,1458 888,1460 859,1463 620,1437 591,1434 562,1431 533,1428 300,1398 271,1397 242,1395 213,1393 183,1391 154,1389 125,1387 96,1386" description="Center line through polygon in reading direction"/>
+        </UserDefined>
+      </TextLine>
+      <TextLine id="line_13" primaryLanguage="Arabic" production="handwritten-cursive" readingDirection="right-to-left" index="8">
+        <Coords points="111,1495 90,1610 126,1649 240,1625 391,1631 412,1688 553,1643 1580,1634 1682,1664 1706,1613 1718,1526 1405,1532 1170,1529 1068,1511 993,1532 936,1505 869,1535 767,1501 680,1514 520,1508 379,1468 246,1474 171,1474 171,1474"/>
+        <TextEquiv>
+          <Unicode>لم ارسلو لنا تحارير وانا مشغول فكري فيهم لأن تعرفي</Unicode>
+        </TextEquiv>
+        <UserDefined>
+          <UserAttribute name="center-line" value="1719,1590 1689,1589 1659,1588 1630,1586 1600,1585 1571,1584 1541,1583 1512,1582 1270,1580 1241,1578 1212,1576 1183,1573 947,1573 918,1572 889,1571 860,1570 622,1572 593,1573 565,1574 536,1575 295,1556 266,1555 236,1555 207,1555 178,1555 148,1555 119,1555 90,1555" description="Center line through polygon in reading direction"/>
+        </UserDefined>
+      </TextLine>
+      <TextLine id="line_14" primaryLanguage="Arabic" production="handwritten-cursive" readingDirection="right-to-left" index="9">
+        <Coords points="114,1652 99,1766 406,1781 571,1781 629,1760 674,1821 773,1781 990,1790 1167,1772 1357,1802 1688,1772 1739,1667 1643,1652 1291,1673 1011,1658 860,1655 782,1658 611,1658 517,1649 433,1670 388,1643 135,1634 135,1634"/>
+        <TextEquiv>
+          <Unicode>الزعل ما يواتيني منشان عيوني خليهم خالك شار يبعتني </Unicode>
+        </TextEquiv>
+        <UserDefined>
+          <UserAttribute name="center-line" value="1740,1696 1710,1699 1680,1703 1651,1706 1621,1710 1591,1713 1562,1716 1532,1720 1292,1731 1263,1729 1235,1728 1206,1726 963,1719 933,1718 903,1718 873,1718 634,1725 604,1722 575,1720 545,1717 305,1706 276,1704 246,1702 217,1701 187,1699 158,1697 128,1695 99,1694" description="Center line through polygon in reading direction"/>
+        </UserDefined>
+      </TextLine>
+      <TextLine id="line_15" primaryLanguage="Arabic" production="handwritten-cursive" readingDirection="right-to-left" index="10">
+        <Coords points="81,1787 66,1908 120,1938 307,1920 427,1905 662,1911 797,1902 1110,1926 1194,1914 1703,1950 1721,1772 1387,1809 1270,1790 1095,1781 1008,1812 863,1802 761,1787 695,1812 608,1778 520,1802 460,1781 379,1809 204,1796 126,1775 126,1775"/>
+        <TextEquiv>
+          <Unicode>لي كتاب لأن انا كاتبتو وهوا ما جاوبني والاردد بريد دكي</Unicode>
+        </TextEquiv>
+        <UserDefined>
+          <UserAttribute name="center-line" value="1722,1852 1692,1854 1662,1856 1632,1857 1602,1859 1572,1861 1542,1863 1512,1865 1270,1854 1241,1854 1212,1854 1183,1854 939,1854 909,1853 880,1851 850,1849 604,1848 575,1847 545,1846 516,1846 272,1856 243,1856 213,1855 184,1855 154,1854 125,1854 95,1854 66,1853" description="Center line through polygon in reading direction"/>
+        </UserDefined>
+      </TextLine>
+      <TextLine id="line_16" primaryLanguage="Arabic" production="handwritten-cursive" readingDirection="right-to-left" index="11">
+        <Coords points="57,1938 60,2061 93,2082 153,2052 890,2037 1083,2097 1164,2064 1438,2064 1489,2128 1553,2082 1682,2073 1718,1956 1327,1950 1255,1956 1197,1896 1038,1923 909,1935 785,1905 662,1905 496,1926 370,1905 240,1929 99,1932 99,1932"/>
+        <TextEquiv>
+          <Unicode>السلام ويرجو جوابكم على هذا المكتوب لحتى نعرف اذا وصل</Unicode>
+        </TextEquiv>
+        <UserDefined>
+          <UserAttribute name="center-line" value="1719,2005 1688,2008 1658,2011 1627,2014 1597,2017 1567,2020 1536,2023 1506,2026 1262,1995 1233,1996 1203,1998 1174,1999 932,1986 902,1983 872,1980 842,1976 598,1972 569,1973 540,1975 511,1977 267,1979 237,1982 207,1986 177,1990 147,1993 117,1997 87,2000 57,2004" description="Center line through polygon in reading direction"/>
+        </UserDefined>
+      </TextLine>
+      <TextLine id="line_17" primaryLanguage="Arabic" production="handwritten-cursive" readingDirection="right-to-left" index="12">
+        <Coords points="123,2076 117,2164 246,2203 893,2212 1288,2215 1459,2209 1727,2197 1727,2088 1556,2091 1471,2116 1255,2085 1017,2073 887,2031 728,2061 611,2052 487,2067 319,2058 177,2076 177,2079"/>
+        <TextEquiv>
+          <Unicode>واصل ي سلامي الى اولادك واخواتك كل واحد باسمه وكل من </Unicode>
+        </TextEquiv>
+        <UserDefined>
+          <UserAttribute name="center-line" value="1728,2135 1699,2137 1670,2140 1641,2142 1612,2144 1583,2147 1554,2149 1525,2151 1286,2152 1257,2151 1228,2149 1199,2148 963,2130 935,2129 907,2128 879,2126 644,2125 616,2126 588,2126 560,2126 321,2129 292,2128 262,2127 233,2126 204,2125 175,2124 146,2123 117,2122" description="Center line through polygon in reading direction"/>
+        </UserDefined>
+      </TextLine>
+      <TextLine id="line_18" primaryLanguage="Arabic" production="handwritten-cursive" readingDirection="right-to-left" index="13">
+        <Coords points="1486,2203 1480,2314 1745,2326 1751,2206 1601,2191 1514,2200 1514,2200"/>
+        <TextEquiv>
+          <Unicode>يسائل عنا</Unicode>
+        </TextEquiv>
+        <UserDefined>
+          <UserAttribute name="center-line" value="1752,2258 1740,2259 1728,2259 1716,2259 1704,2259 1692,2259 1680,2260 1668,2260 1564,2243 1552,2245 1540,2247 1528,2249 1516,2251 1504,2253 1492,2255 1480,2257" description="Center line through polygon in reading direction"/>
+        </UserDefined>
+      </TextLine>
+    </TextRegion>
+  </Page>
+</PcGts>
