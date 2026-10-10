@@ -1,0 +1,48 @@
+{
+    "train": [
+        {
+            "page_id": "kc0066_01_01_1873diary_005",
+            "lines": [
+                {
+                    "image_path": "dataset/images/kc0066_01_01_1873diary_005_line_0.png",
+                    "label_path": "dataset/labels/kc0066_01_01_1873diary_005_line_0.txt",
+                    "text": "مذكرة تاريخيه مختصرة"
+                }
+            ]
+        }
+    ],
+    "val": [
+        {
+            "page_id": "TAttallah2020-095_resize",
+            "lines": [
+                {
+                    "image_path": "dataset/images/TAttallah2020-095_resize_line_0.png",
+                    "label_path": "dataset/labels/TAttallah2020-095_resize_line_0.txt",
+                    "text": "كونكري في ١ حزيران سنة ١٩٣١"
+                }
+            ]
+        }
+    ],
+    "test": [
+        {
+            "page_id": "kc0061_01_03_19201119_001",
+            "lines": [
+                {
+                    "image_path": "dataset/images/kc0061_01_03_19201119_001_line_0.png",
+                    "label_path": "dataset/labels/kc0061_01_03_19201119_001_line_0.txt",
+                    "text": "باريس ١٨ تشرين الثاني ١٩٢٠"
+                }
+            ]
+        }
+    ],
+    "metadata": {
+        "total_pages": 457,
+        "total_lines_kept": 8176,
+        "total_lines_dropped": 112,
+        "splits": {
+            "train_pages": 365,
+            "val_pages": 46,
+            "test_pages": 46
+        }
+    }
+}
