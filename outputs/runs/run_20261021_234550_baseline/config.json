@@ -1,0 +1,16 @@
+{
+  "timestamp": "20261021_234550",
+  "run_dir": "outputs/runs/run_20261021_234550_baseline",
+  "pipeline_mode": "baseline",
+  "use_clahe": false,
+  "epochs": 50,
+  "batch_size": 32,
+  "lr": 0.001,
+  "weight_decay": 1e-05,
+  "vocab_size": 163,
+  "img_height": 32,
+  "hidden_size": 256,
+  "train_samples": 6433,
+  "val_samples": 841,
+  "device": "cuda"
+}

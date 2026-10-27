@@ -61,7 +61,7 @@ def prepare_data(raw_dir, out_file, output_images_dir, output_labels_dir):
     out_img_path.mkdir(parents=True, exist_ok=True)
     out_label_path.mkdir(parents=True, exist_ok=True)
     
-    images = list(raw_path.rglob("*.jpg"))
+    images = sorted([p for p in raw_path.rglob("*") if p.suffix.lower() in [".jpg", ".jpeg", ".png"]])
     pages = {}
     total_lines = 0
     dropped_lines = 0

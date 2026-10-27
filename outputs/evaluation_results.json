@@ -1,0 +1,259 @@
+{
+  "checkpoint": "dataset/best_clahe.pt",
+  "split": "test",
+  "use_clahe": true,
+  "summary": {
+    "loss": 3.1059,
+    "cer": 0.6965,
+    "cer_percent": 69.65,
+    "wer": 1.0603,
+    "wer_percent": 106.03,
+    "exact_match": 0.0022,
+    "exact_match_percent": 0.22,
+    "total_samples": 902,
+    "duration_sec": 24.85,
+    "avg_latency_ms_per_image": 27.55
+  },
+  "samples": [
+    {
+      "image": "dataset/images/kc0061_01_03_19201119_001_line_0.png",
+      "ground_truth": "باريس ١٨ تشرين الثاني ١٩٢٠",
+      "predicted": "يا ر في ي يا ١٩١٧",
+      "cer": 0.6538,
+      "wer": 1.2,
+      "exact_match": false
+    },
+    {
+      "image": "dataset/images/kc0061_01_03_19201119_001_line_1.png",
+      "ground_truth": "اخي الحبيب جورج",
+      "predicted": "الا ي .يم",
+      "cer": 0.7333,
+      "wer": 1.0,
+      "exact_match": false
+    },
+    {
+      "image": "dataset/images/kc0061_01_03_19201119_001_line_2.png",
+      "ground_truth": "تناولت عزيز تحريرك رقم ٢٩ تشرين الأول فهو",
+      "predicted": "و  ن ال  ال ا الا ",
+      "cer": 0.7561,
+      "wer": 1.0,
+      "exact_match": false
+    },
+    {
+      "image": "dataset/images/kc0061_01_03_19201119_001_line_3.png",
+      "ground_truth": "اول تحرير استلمه في بلاد الغربة فكان فرحي عظيمًا",
+      "predicted": "ال ال ان ال ال ال اي الا",
+      "cer": 0.6458,
+      "wer": 1.0,
+      "exact_match": false
+    },
+    {
+      "image": "dataset/images/kc0061_01_03_19201119_001_line_4.png",
+      "ground_truth": "بما شرحته لي عن يديت الوالدة لان كان فكري دائمًا",
+      "predicted": "م  و ن الال ال ن ال اان",
+      "cer": 0.6458,
+      "wer": 1.0,
+      "exact_match": false
+    },
+    {
+      "image": "dataset/images/kc0061_01_03_19201119_001_line_5.png",
+      "ground_truth": "مشغول عليها وإذا يعزز تحريرك يطمنب عنها ويخبرني",
+      "predicted": "م ان   الن ولن ا ول",
+      "cer": 0.766,
+      "wer": 1.0,
+      "exact_match": false
+    },
+    {
+      "image": "dataset/images/kc0061_01_03_19201119_001_line_6.png",
+      "ground_truth": "عن شجاعتها فبالحقيقة انها برهنة كما برهنة مرارًا عديدة",
+      "predicted": "و ال  اي  الا الا ال اال",
+      "cer": 0.7407,
+      "wer": 1.0,
+      "exact_match": false
+    },
+    {
+      "image": "dataset/images/kc0061_01_03_19201119_001_line_7.png",
+      "ground_truth": "في اشد الأزمات وأخطر الأيام في الحرب الكبيرة عن صبر",
+      "predicted": "ون الن الا الا الا الين ال اي اليه",
+      "cer": 0.6275,
+      "wer": 1.0,
+      "exact_match": false
+    },
+    {
+      "image": "dataset/images/kc0061_01_03_19201119_001_line_8.png",
+      "ground_truth": "جميل وقوة إرادة ونية صحيحة سليمة ما كان من بعدها",
+      "predicted": "و  ا ا اا ا ا وة",
+      "cer": 0.7917,
+      "wer": 1.0,
+      "exact_match": false
+    },
+    {
+      "image": "dataset/images/kc0061_01_03_19201119_001_line_9.png",
+      "ground_truth": "الا الفرج والخلاص والان انشالله ما من بعد صبرها",
+      "predicted": "ال ال ال ال لي الم الم اي.",
+      "cer": 0.617,
+      "wer": 1.0,
+      "exact_match": false
+    },
+    {
+      "image": "dataset/images/kc0061_01_03_19201119_001_line_10.png",
+      "ground_truth": "ودعائها ورضاها والاتكال على الباري تعالى الا خير",
+      "predicted": "ون الى ال ال ال ال الى  الا ال ن ال ",
+      "cer": 0.5625,
+      "wer": 1.25,
+      "exact_match": false
+    },
+    {
+      "image": "dataset/images/kc0061_01_03_19201119_001_line_11.png",
+      "ground_truth": "والاجتماع الذي توده كلن في اقرب الأوقات",
+      "predicted": "ول  الن الة ال ال ليَ ال",
+      "cer": 0.6667,
+      "wer": 1.0,
+      "exact_match": false
+    },
+    {
+      "image": "dataset/images/kc0061_01_03_19201119_001_line_12.png",
+      "ground_truth": "فقبل يديها وعينيها عني وقدم لها كل احتراماتي",
+      "predicted": "ون ا ال ان الم اليا ا ا ا ا ا.",
+      "cer": 0.6818,
+      "wer": 1.375,
+      "exact_match": false
+    },
+    {
+      "image": "dataset/images/kc0061_01_03_19201119_001_line_13.png",
+      "ground_truth": "الفائقة واخبرها ان لا يكون لها ادنى فكر من يمي",
+      "predicted": "ال ول ال ولين الان ا اي",
+      "cer": 0.6522,
+      "wer": 1.0,
+      "exact_match": false
+    },
+    {
+      "image": "dataset/images/kc0061_01_03_19201119_001_line_14.png",
+      "ground_truth": "فان صحتي جيدة والباقي فاني لا ازل على ما تعهده بي",
+      "predicted": "وا  الال الا ال ا ال اي الا الا يةا",
+      "cer": 0.6531,
+      "wer": 1.0,
+      "exact_match": false
+    },
+    {
+      "image": "dataset/images/kc0061_01_03_19201119_001_line_15.png",
+      "ground_truth": "وعلى ما وعدتها به فلم يتترشني فطبيًا.",
+      "predicted": "مال ال و ال  و.",
+      "cer": 0.7568,
+      "wer": 1.0,
+      "exact_match": false
+    },
+    {
+      "image": "dataset/images/kc0061_01_03_19201119_001_line_16.png",
+      "ground_truth": "ارسل لك كوني بوستال بسنة براتبط من محل بون",
+      "predicted": "و ان الاة  ال الي ال اي اي ا",
+      "cer": 0.7381,
+      "wer": 1.0,
+      "exact_match": false
+    },
+    {
+      "image": "dataset/images/kc0061_01_03_19201119_001_line_17.png",
+      "ground_truth": "مارشيه (Bon marché) منهم اربعه الى",
+      "predicted": "و ل ل اليل ال ال ا",
+      "cer": 0.7941,
+      "wer": 1.1667,
+      "exact_match": false
+    },
+    {
+      "image": "dataset/images/kc0061_01_03_19201119_001_line_18.png",
+      "ground_truth": "الخواجه وديع عقاد وثمنهم ماية وعشرون فرنكًا ويلحقهم",
+      "predicted": "واا ولي  ام الي ن ه الري الو اا",
+      "cer": 0.7059,
+      "wer": 1.125,
+      "exact_match": false
+    },
+    {
+      "image": "dataset/images/kc0061_01_03_19201119_001_line_19.png",
+      "ground_truth": "خمسة فرنكات مصاريف واثنتين للشيخ طانيوس",
+      "predicted": "وا   ان ان ا",
+      "cer": 0.7949,
+      "wer": 1.0,
+      "exact_match": false
+    },
+    {
+      "image": "dataset/images/kc0061_01_03_19201119_001_line_20.png",
+      "ground_truth": "اشتراهم الى احدى انسبائه فضعهم عند الخواجه",
+      "predicted": "ال ال ن ال ن الية الا",
+      "cer": 0.7143,
+      "wer": 1.0,
+      "exact_match": false
+    },
+    {
+      "image": "dataset/images/EAC_A_039_064r_line_0.png",
+      "ground_truth": "-١٤٣-",
+      "predicted": "---",
+      "cer": 0.6,
+      "wer": 1.0,
+      "exact_match": false
+    },
+    {
+      "image": "dataset/images/EAC_A_039_064r_line_1.png",
+      "ground_truth": "١١٩",
+      "predicted": "١٢",
+      "cer": 0.6667,
+      "wer": 1.0,
+      "exact_match": false
+    },
+    {
+      "image": "dataset/images/EAC_A_039_064r_line_2.png",
+      "ground_truth": "64",
+      "predicted": "63",
+      "cer": 0.5,
+      "wer": 1.0,
+      "exact_match": false
+    },
+    {
+      "image": "dataset/images/EAC_A_039_064r_line_3.png",
+      "ground_truth": "ليلة عصيبة!",
+      "predicted": "ولى ال ال.",
+      "cer": 0.8182,
+      "wer": 1.5,
+      "exact_match": false
+    },
+    {
+      "image": "dataset/images/EAC_A_039_064r_line_4.png",
+      "ground_truth": "ذاتَ ليلٍ كتُربةِ القبرِ باردْ أَو كصدرٍ خلا من العطف حاقِدْ",
+      "predicted": "ول ا ال اَ ا ا ال لاي ال َا ا ايْ،",
+      "cer": 0.7167,
+      "wer": 1.0909,
+      "exact_match": false
+    },
+    {
+      "image": "dataset/images/EAC_A_039_064r_line_5.png",
+      "ground_truth": "عرَّجت غادةٌ ملثَّمةُ الوجهِ على فندقٍ بزحلةَ حائدْ",
+      "predicted": "فُّ اليِ الُ الي الاِ ليِ ولا الانْ",
+      "cer": 0.7059,
+      "wer": 1.0,
+      "exact_match": false
+    },
+    {
+      "image": "dataset/images/EAC_A_039_064r_line_6.png",
+      "ground_truth": "وأَطلَّت ترى المدينةَ في الليلِ بخفنٍ سَاهٍ وقلبٍ واجدْ",
+      "predicted": "فيُ الَيَ اليَ الي ال ال ال ا الي لانْ،",
+      "cer": 0.6727,
+      "wer": 1.1111,
+      "exact_match": false
+    },
+    {
+      "image": "dataset/images/EAC_A_039_064r_line_7.png",
+      "ground_truth": "فاذا زحلةٌ كمقلةِ ثكلى واذا النهرُ سَاكنُ الماءِ جامدْ",
+      "predicted": "فُّ ال ال الاَ لَيَ الِ الايِ ال ا الاْ،",
+      "cer": 0.6667,
+      "wer": 1.1111,
+      "exact_match": false
+    },
+    {
+      "image": "dataset/images/EAC_A_039_064r_line_8.png",
+      "ground_truth": "فأحسَّت برعشةٍ عقبتها خلجةٌ في صميم فكرٍ شاردْ",
+      "predicted": "ف ال اليَ ال الَ اليَ اة اله ولْ.",
+      "cer": 0.8261,
+      "wer": 1.125,
+      "exact_match": false
+    }
+  ]
+}

@@ -4,22 +4,21 @@ dataset/images/*.png
 dataset/labels/*.txt
 dataset/annotations.json
 
+*.json
+*.png
+*.PNG
+*.jpg
+*.JPG
+*.pt
+
 # not ignored
+!plan/*
+!outputs/*.json
+!outputs/runs/*/*.json
+
 !dataset/example_annotations.json
 !dataset/middle_milestone_preview.png
-!dataset/data/2015 5-03 El-Khouri_Letter to Jennie Jabaley from Lebanon Oct18 1960_1.jpg
-!dataset/data/2015 5-03 El-Khouri_Letter to Jennie Jabaley from Lebanon Oct18 1960_1.json
-!dataset/data/2015 5-03 El-Khouri_Letter to Jennie Jabaley from Lebanon Oct18 1960_1.xml
-!dataset/data/2015 5-03 El-Khouri_Letter to Jennie Jabaley from Lebanon Oct18 1960_1_annotate_carlos.json
-!dataset/data/2015 5-03 El-Khouri_Letter to Jennie Jabaley from Lebanon Oct18 1960_1_tagged.json
-!dataset/data/2015 5-07 El-Khouri_Letter to Joseph from Lebanon Dec17 1959_1.jpg
-!dataset/data/2015 5-07 El-Khouri_Letter to Joseph from Lebanon Dec17 1959_1.json
-!dataset/data/2015 5-07 El-Khouri_Letter to Joseph from Lebanon Dec17 1959_1.xml
-!dataset/data/2015 5-07 El-Khouri_Letter to Joseph from Lebanon Dec17 1959_1_annotate_georges.json
-!dataset/data/2015 5-07 El-Khouri_Letter to Joseph from Lebanon Dec17 1959_1_tagged.json
-!dataset/data/2015 5-07b El-Khouri_Letter to Joseph from Lebanon Dec17 1959_2_1.jpg
-!dataset/data/2015 5-07b El-Khouri_Letter to Joseph from Lebanon Dec17 1959_2_1.json
-!dataset/data/2015 5-07b El-Khouri_Letter to Joseph from Lebanon Dec17 1959_2_1.xml
-!dataset/data/2015 5-07b El-Khouri_Letter to Joseph from Lebanon Dec17 1959_2_1_annotate_carlos.json
-!dataset/data/2015 5-07b El-Khouri_Letter to Joseph from Lebanon Dec17 1959_2_1_tagged.json
 
+!dataset/data/2015 5-03 El-Khouri_Letter to Jennie Jabaley from Lebanon Oct18 1960_1*
+!dataset/data/2015 5-07 El-Khouri_Letter to Joseph from Lebanon Dec17 1959_1*
+!dataset/data/2015 5-07b El-Khouri_Letter to Joseph from Lebanon Dec17 1959_2_1*

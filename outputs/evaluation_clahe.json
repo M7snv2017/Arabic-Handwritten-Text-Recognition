@@ -1,0 +1,259 @@
+{
+  "checkpoint": "dataset/best_clahe.pt",
+  "split": "test",
+  "use_clahe": true,
+  "summary": {
+    "loss": 2.7155,
+    "cer": 0.7326,
+    "cer_percent": 73.26,
+    "wer": 1.0108,
+    "wer_percent": 101.08,
+    "exact_match": 0.0038,
+    "exact_match_percent": 0.38,
+    "total_samples": 2399,
+    "duration_sec": 116.2,
+    "avg_latency_ms_per_image": 48.44
+  },
+  "samples": [
+    {
+      "image": "dataset/images/SB1A_05v_line_0.png",
+      "ground_truth": "ان يحضر ان يفحص البول والدم من السكر ويجلب معه نتيجة الفحص",
+      "predicted": "ا ن ن ان الن ا ان الان الن الين لور",
+      "cer": 0.6379,
+      "wer": 1.0,
+      "exact_match": false
+    },
+    {
+      "image": "dataset/images/SB1A_05v_line_1.png",
+      "ground_truth": "حتى تعرف كيف تداويه.. والراي عندي ان تعملي كل الوسائط حتى",
+      "predicted": "فن  اان ان ن اا ال ان اان",
+      "cer": 0.7193,
+      "wer": 0.9091,
+      "exact_match": false
+    },
+    {
+      "image": "dataset/images/SB1A_05v_line_2.png",
+      "ground_truth": "ياتي عندها لانها لما راته صارت تبكي من حالته وتاثرت كثيراً",
+      "predicted": "ل  ن ان   اا ا انا",
+      "cer": 0.7586,
+      "wer": 1.0,
+      "exact_match": false
+    },
+    {
+      "image": "dataset/images/SB1A_05v_line_3.png",
+      "ground_truth": "وقالت يجب ان يحضر عندها من كل بد حتى تشفيه بيصير كالاسد لا يهاب",
+      "predicted": "و  ن ن ن  ن ان ان ال ي",
+      "cer": 0.7302,
+      "wer": 1.0,
+      "exact_match": false
+    },
+    {
+      "image": "dataset/images/SB1A_05v_line_4.png",
+      "ground_truth": "احداً ...",
+      "predicted": "الاا .",
+      "cer": 0.5556,
+      "wer": 1.0,
+      "exact_match": false
+    },
+    {
+      "image": "dataset/images/SB1A_05v_line_5.png",
+      "ground_truth": "واما السيدة برث امراة اخيكم فمسالتها بسيطة جدا فهي تشفى",
+      "predicted": "وا ية ي ي اي اة  ن",
+      "cer": 0.7273,
+      "wer": 1.0,
+      "exact_match": false
+    },
+    {
+      "image": "dataset/images/SB1A_05v_line_6.png",
+      "ground_truth": "حالاً وفي اقرب فرصة اخبرها ما يجب عليها ان تعمله وقد دفعت",
+      "predicted": "عة ن ة الين اي لين ان اين و",
+      "cer": 0.7018,
+      "wer": 0.9167,
+      "exact_match": false
+    },
+    {
+      "image": "dataset/images/SB1A_05v_line_7.png",
+      "ground_truth": "عنها ثلاث جنيهات ...",
+      "predicted": "عن س. .",
+      "cer": 0.75,
+      "wer": 1.0,
+      "exact_match": false
+    },
+    {
+      "image": "dataset/images/SB1A_05v_line_8.png",
+      "ground_truth": "انا اليوم موجود في دير المخلص وبعد عيد الرب اي عيد التجلي ساذهب",
+      "predicted": "ا ا ا ا ي ال ان ال ا ان الي الين لاين",
+      "cer": 0.6508,
+      "wer": 1.0,
+      "exact_match": false
+    },
+    {
+      "image": "dataset/images/SB1A_05v_line_9.png",
+      "ground_truth": "الى بيروت واشاهد اهلي واقاربي",
+      "predicted": "ال ي   ي",
+      "cer": 0.7241,
+      "wer": 1.0,
+      "exact_match": false
+    },
+    {
+      "image": "dataset/images/SB1A_05v_line_10.png",
+      "ground_truth": "سلامي الخصوصي الى الست اسما ثم الى الست ماري الشاوي واولغا",
+      "predicted": "ي الن ان ان ا ان ا الان ال",
+      "cer": 0.6379,
+      "wer": 1.0,
+      "exact_match": false
+    },
+    {
+      "image": "dataset/images/SB1A_05v_line_11.png",
+      "ground_truth": "والى كل من يسالكم عني ..",
+      "predicted": "وال   . .",
+      "cer": 0.6667,
+      "wer": 1.0,
+      "exact_match": false
+    },
+    {
+      "image": "dataset/images/SB1A_05v_line_12.png",
+      "ground_truth": "ان اردتم ان تكتبوا لي فاكتبوا الى دير المخلص .. الاب بولس",
+      "predicted": "ا  ان ن اان الن الن ا. ل",
+      "cer": 0.6842,
+      "wer": 0.9167,
+      "exact_match": false
+    },
+    {
+      "image": "dataset/images/SB1A_05v_line_13.png",
+      "ground_truth": "المنذر – دير المخلص - صيدا",
+      "predicted": "ال  ان ي",
+      "cer": 0.7308,
+      "wer": 1.0,
+      "exact_match": false
+    },
+    {
+      "image": "dataset/images/SB1A_05v_line_14.png",
+      "ground_truth": "اذكروني في صلواتكم واسلموا لصديقكم",
+      "predicted": "ان ا اان اان اليك",
+      "cer": 0.6765,
+      "wer": 1.0,
+      "exact_match": false
+    },
+    {
+      "image": "dataset/images/SB1A_05v_line_15.png",
+      "ground_truth": "الاب بولس المنذر",
+      "predicted": "الي الال ",
+      "cer": 0.625,
+      "wer": 1.0,
+      "exact_match": false
+    },
+    {
+      "image": "dataset/images/SB1A_05v_line_16.png",
+      "ground_truth": "المخلصي",
+      "predicted": "الصي",
+      "cer": 0.4286,
+      "wer": 1.0,
+      "exact_match": false
+    },
+    {
+      "image": "dataset/images/KEllis2020-138b_line_0.png",
+      "ground_truth": "تموز",
+      "predicted": "عض",
+      "cer": 1.0,
+      "wer": 1.0,
+      "exact_match": false
+    },
+    {
+      "image": "dataset/images/KEllis2020-138b_line_1.png",
+      "ground_truth": "١٩٧٢",
+      "predicted": "١٥",
+      "cer": 0.75,
+      "wer": 1.0,
+      "exact_match": false
+    },
+    {
+      "image": "dataset/images/KEllis2020-138b_line_2.png",
+      "ground_truth": "١١",
+      "predicted": "١١",
+      "cer": 0.0,
+      "wer": 0.0,
+      "exact_match": true
+    },
+    {
+      "image": "dataset/images/KEllis2020-138b_line_3.png",
+      "ground_truth": "كيف حالك يا حبيبي انشالله تكون مبسوط",
+      "predicted": "في ا ا ال ا الا اون",
+      "cer": 0.6389,
+      "wer": 1.0,
+      "exact_match": false
+    },
+    {
+      "image": "dataset/images/KEllis2020-138b_line_4.png",
+      "ground_truth": "انا مرسلة لك بنطلون انشالله يعجبك",
+      "predicted": "ا  ن ا لن ا ير",
+      "cer": 0.697,
+      "wer": 1.0,
+      "exact_match": false
+    },
+    {
+      "image": "dataset/images/KEllis2020-138b_line_5.png",
+      "ground_truth": "ودمت الى امك المشتاقة اليك",
+      "predicted": "و    الال",
+      "cer": 0.6923,
+      "wer": 1.0,
+      "exact_match": false
+    },
+    {
+      "image": "dataset/images/KEllis2020-138b_line_6.png",
+      "ground_truth": "Hi",
+      "predicted": "19",
+      "cer": 1.0,
+      "wer": 1.0,
+      "exact_match": false
+    },
+    {
+      "image": "dataset/images/KEllis2020-138b_line_7.png",
+      "ground_truth": "Hope you receive this pants",
+      "predicted": "19 t l dl ",
+      "cer": 0.8519,
+      "wer": 1.0,
+      "exact_match": false
+    },
+    {
+      "image": "dataset/images/KEllis2020-138b_line_8.png",
+      "ground_truth": "its a summer material",
+      "predicted": "1 s s l ",
+      "cer": 0.8095,
+      "wer": 1.0,
+      "exact_match": false
+    },
+    {
+      "image": "dataset/images/KEllis2020-138b_line_9.png",
+      "ground_truth": "I hope that fit",
+      "predicted": "1a at  ",
+      "cer": 0.7333,
+      "wer": 1.0,
+      "exact_match": false
+    },
+    {
+      "image": "dataset/images/KEllis2020-138b_line_10.png",
+      "ground_truth": "Sorry I wasnt home when",
+      "predicted": "1t 1     ",
+      "cer": 0.8261,
+      "wer": 1.0,
+      "exact_match": false
+    },
+    {
+      "image": "dataset/images/KEllis2020-138b_line_11.png",
+      "ground_truth": "you called",
+      "predicted": "1a ",
+      "cer": 0.9,
+      "wer": 1.0,
+      "exact_match": false
+    },
+    {
+      "image": "dataset/images/KEllis2020-138b_line_12.png",
+      "ground_truth": "Freeda's coming tonight",
+      "predicted": "1  . s  r",
+      "cer": 0.8696,
+      "wer": 1.3333,
+      "exact_match": false
+    }
+  ]
+}
