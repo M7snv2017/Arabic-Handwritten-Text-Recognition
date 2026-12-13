@@ -74,16 +74,18 @@ def load_model_and_vocab(checkpoint_path: str, annotations_path: str, device: to
         print("[Info] vocab.json not found in checkpoint folder. Generating from annotations...")
         vocab = CharVocab.from_annotations(annotations_path)
 
-    # Initialize CRNN
-    model = CRNN(vocab_size=len(vocab), img_height=32).to(device)
-
-    # Load checkpoint state
+    # Load checkpoint state and recover img_height configuration
     raw_state = torch.load(checkpoint_path, map_location=device)
-    if isinstance(raw_state, dict) and "model_state_dict" in raw_state:
-        state_dict = raw_state["model_state_dict"]
+    ckpt_img_h = 64
+    if isinstance(raw_state, dict):
+        if "config" in raw_state and "img_height" in raw_state["config"]:
+            ckpt_img_h = raw_state["config"]["img_height"]
+        state_dict = raw_state.get("model_state_dict", raw_state)
     else:
         state_dict = raw_state
 
+    # Initialize CRNN
+    model = CRNN(vocab_size=len(vocab), img_height=ckpt_img_h).to(device)
     model.load_state_dict(state_dict)
     model.eval()
     return model, vocab
@@ -180,7 +182,7 @@ def evaluate():
     parser.add_argument("--annotations-path", type=str, default="dataset/annotations.json")
     parser.add_argument("--split", type=str, default="test", choices=["test", "val", "train"])
     parser.add_argument("--use-clahe", action="store_true", help="Force CLAHE preprocessing")
-    parser.add_argument("--batch-size", type=int, default=32, help="Batch size for evaluation (default: 32)")
+    parser.add_argument("--batch-size", type=int, default=20, help="Batch size for evaluation (default: 20)")
     parser.add_argument("--compare", action="store_true", help="Run comparative benchmark: Baseline vs CLAHE")
     parser.add_argument("--output-json", type=str, default="outputs/evaluation_results.json")
     args = parser.parse_args()
@@ -217,6 +219,7 @@ def evaluate():
                     json_path=args.annotations_path,
                     split=args.split,
                     use_clahe=clahe_flag,
+                    img_height=model.img_height,
                     vocab=vocab
                 )
                 loader = DataLoader(dataset, batch_size=args.batch_size, shuffle=False, collate_fn=htr_collate_fn)
@@ -224,6 +227,21 @@ def evaluate():
                 summary, samples = run_evaluation(model, loader, vocab, device, desc=name[:15])
                 display_results_table(f"Evaluation Scorecard: {name}", summary, samples)
                 comparison_results[name] = {"metrics": summary, "samples": samples}
+                
+                # Also save individual report so separate runs aren't needed
+                indiv_file = "evaluation_clahe.json" if clahe_flag else "evaluation_normal.json"
+                indiv_path = os.path.join(os.path.dirname(os.path.abspath(args.output_json)), indiv_file)
+                try:
+                    with open(indiv_path, "w", encoding="utf-8") as f_indiv:
+                        json.dump({
+                            "checkpoint": ckpt,
+                            "split": args.split,
+                            "use_clahe": clahe_flag,
+                            "summary": summary,
+                            "samples": samples
+                        }, f_indiv, ensure_ascii=False, indent=2)
+                except Exception:
+                    pass
             except Exception as e:
                 print(f"[Error] Failed to evaluate {name}: {e}")
 
@@ -268,6 +286,7 @@ def evaluate():
         json_path=args.annotations_path,
         split=args.split,
         use_clahe=args.use_clahe,
+        img_height=model.img_height,
         vocab=vocab
     )
     loader = DataLoader(dataset, batch_size=args.batch_size, shuffle=False, collate_fn=htr_collate_fn)

@@ -14,6 +14,9 @@ services:
             - driver: nvidia
               count: all
               capabilities: [gpu]
+
+    # Shared memory for multi-worker DataLoader (Docker default 64 MB is too small)
+    shm_size: "4gb"
               
     # 3- Mount dataset, checkpoints, and outputs
     volumes:

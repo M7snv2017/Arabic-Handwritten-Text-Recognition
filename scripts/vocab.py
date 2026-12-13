@@ -1,6 +1,33 @@
 import os
+import re
 import json
 from typing import List, Dict, Union
+
+ARABIC_LETTERS = "ءؤئابتثجحخدذرزسشصضطظعغفقكلمنهويڤڨ"
+DIGITS_ARABIC = "٠١٢٣٤٥٦٧٨٩"
+DIGITS_WESTERN = "0123456789"
+PUNCTUATION = " .,،؛؟-:()!/\"'"
+ALLOWED_CHARS = set(ARABIC_LETTERS + DIGITS_ARABIC + DIGITS_WESTERN + PUNCTUATION)
+
+def clean_arabic_text(text: str) -> str:
+    """
+    Normalizes Arabic handwriting annotations:
+    1. Replaces control chars (\\t, \\n) with space.
+    2. Strips diacritics / tashkeel (ً ٌ ٍ َ ُ ِ ّ ْ) and tatweel (ـ).
+    3. Unifies Alef variants ([إأآٱ] -> ا).
+    4. Unifies Taa Marbuta (ة -> ه) and Alef Maqsura (ى -> ي).
+    5. Filters out non-Arabic / rare symbols.
+    6. Collapses multiple spaces.
+    """
+    if not text:
+        return ""
+    text = text.replace('\t', ' ').replace('\n', ' ')
+    text = re.sub(r'[\u064B-\u0652\u0670\u0640]', '', text)
+    text = re.sub(r'[إأآٱ]', 'ا', text)
+    text = re.sub(r'ة', 'ه', text)
+    text = re.sub(r'ى', 'ي', text)
+    text = ''.join(c for c in text if c in ALLOWED_CHARS)
+    return re.sub(r'\s+', ' ', text).strip()
 
 class CharVocab:
     """
@@ -34,7 +61,7 @@ class CharVocab:
 
     @classmethod
     def from_annotations(cls, annotations_path: str) -> "CharVocab":
-        """Builds vocabulary by scanning all text transcriptions in annotations.json."""
+        """Builds clean vocabulary by scanning normalized text transcriptions in annotations.json."""
         if not os.path.exists(annotations_path):
             raise FileNotFoundError(f"Annotations file not found: {annotations_path}")
             
@@ -45,8 +72,9 @@ class CharVocab:
         for split_name in ["train", "val", "test"]:
             for page in data.get(split_name, []):
                 for line in page.get("lines", []):
-                    text = line.get("text", "")
-                    unique_chars.update(text)
+                    text = clean_arabic_text(line.get("text", ""))
+                    if text:
+                        unique_chars.update(text)
                     
         vocab = cls(sorted(list(unique_chars)))
         return vocab

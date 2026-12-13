@@ -1,76 +1,116 @@
-# Arabic Handwritten Text Recognition (HTR) - Project Checkpoint
+# Arabic Handwritten Text Recognition (HTR)
 
-## 1. Project Setup & Environment
-
-* **Docker & CUDA Setup:** Containerized environment using PyTorch 2.1.2 with CUDA 11.8 on an NVIDIA GeForce RTX 4070 (`docker-compose.yml` and `Dockerfile`).
-* **Raw Dataset (Muharaf):** 1,216 historical manuscript pages written by multiple scribes in Arabic.
-* **Data Preparation Bug Fix:** Fixed Linux case-sensitivity in `scripts/data_preparing.py` (`.jpg` vs `.JPG`), unlocking all 1,216 pages (24,149 total text lines) instead of the initial 457 pages (8,176 lines).
-* **Dataset Splits:** 972 pages for training (19,278 lines), 122 pages for validation (2,472 lines), and 122 pages for testing (2,399 lines).
+An end-to-end, segmentation-free **Deep Learning** pipeline for transcribing historical cursive Arabic manuscripts from the **Muharaf** dataset using a **7-Layer VGG CRNN (CNN + 2-Layer BiLSTM + CTC)**.  
+The project systematically compares **Baseline (Grayscale)** against **Enhanced (CLAHE contrast enhancement)** preprocessing across 23,178 cleaned Arabic text lines.
 
 ---
 
-## 2. Deep Learning Architecture & Pipeline
+## Tech Stack
 
-### A. Input Layer
-* **Shape `(1, 32, W)`:** 1 grayscale channel, 32 pixels fixed height, and variable width $W$ scaled to preserve original aspect ratio with white background padding.
+### Languages, Deep Learning & Computer Vision
+<p align="left">
+  <a href="https://www.python.org" target="_blank" rel="noreferrer">
+    <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg" alt="Python" width="40" height="40"/>
+  </a>
+  <a href="https://pytorch.org" target="_blank" rel="noreferrer">
+    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pytorch/pytorch-original.svg" alt="PyTorch" width="40" height="40"/>
+  </a>
+  <a href="https://opencv.org" target="_blank" rel="noreferrer">
+    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/opencv/opencv-original.svg" alt="OpenCV" width="40" height="40"/>
+  </a>
+  <a href="https://numpy.org" target="_blank" rel="noreferrer">
+    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/numpy/numpy-original.svg" alt="NumPy" width="40" height="40"/>
+  </a>
+  <a href="https://matplotlib.org" target="_blank" rel="noreferrer">
+    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/matplotlib/matplotlib-original.svg" alt="Matplotlib" width="40" height="40"/>
+  </a>
+</p>
 
-### B. Convolutional Neural Network (CNN) Feature Extractor
-* **Stage 1 (Conv 64 + MaxPool):** 64 filters scanning low-level pen strokes, downsampling height to 16 and width to $W/2$.
-* **Stage 2 (Conv 128 + MaxPool):** 128 filters extracting curves and letter contours, downsampling height to 8 and width to $W/4$.
-* **Stage 3 (Conv 256 + Asymmetric MaxPool):** 256 filters detecting cursive sub-words, downsampling height to 4 while preserving horizontal resolution at $W/4$.
-* **CNN Output Feature Map `(256, 4, W/4)`:** 256 feature channels across 4 vertical slices and $W/4$ horizontal time steps.
-
-### C. Sequence Modeling (BiLSTM)
-* **Feature Reshaping:** Flattens channels and height into $256 \times 4 = 1024$ features per horizontal slice.
-* **2-Layer Bidirectional LSTM:** Layer 1 learns letter-to-letter transitions; Layer 2 learns contextual word structures.
-* **Bidirectional Reading:** Scans forward (left-to-right) and backward (right-to-left) to capture Arabic cursive dependencies.
-* **Output `(W/4, 512)`:** 512 contextual feature numbers representing each vertical time slice.
-
-### D. Classification & CTC Alignment
-* **Linear Classifier:** Projects each 512-dimension slice into character logits matching the vocabulary size plus the blank token.
-* **CTC Loss (Connectionist Temporal Classification):** Aligns time slices to target text without requiring character-level bounding boxes.
-* **CTC Greedy Decoding:** Picks the highest-probability character per time slice, collapses consecutive identical characters, and removes blanks.
-
-### E. Optimization & Training Controls
-* **Adam Optimizer:** Adaptive moment estimation with learning rate $0.001$ and weight decay $5\times10^{-5}$.
-* **ReduceLROnPlateau Scheduler:** Cuts the learning rate by $50\%$ when validation loss plateaus for 3 epochs.
-* **CLAHE Pipeline:** Contrast Limited Adaptive Histogram Equalization enhancing faint ink strokes against aged paper background.
-
-### F. Evaluation Metrics
-* **Character Error Rate (CER):** Levenshtein edit distance at the character level: $(S + D + I) / N$.
-* **Word Error Rate (WER):** Levenshtein edit distance at the whitespace-separated word level.
-* **Exact Match Accuracy:** Strict binary accuracy requiring the entire line of text to match 100%.
-
----
-
-## 3. Scripts Overview
-
-* `scripts/data_preparing.py`: Parses PageXML files, applies polygon masks to crop text lines, and generates train/val/test splits in `dataset/annotations.json`.
-* `scripts/image_Preprocessing.py`: Implements `MuharafDataset` (aspect-ratio resizing, normalization, CLAHE) and `htr_collate_fn` (variable-width batch padding).
-* `scripts/vocab.py`: Extracts unique characters, builds character-to-index mappings, and executes CTC greedy decoding.
-* `scripts/model.py`: Defines the PyTorch CRNN architecture (CNN visual backbone, 2-layer BiLSTM, Linear projection, and decoding methods).
-* `scripts/train.py`: Full training loop with live progress bars, checkpoint saving (`best_model_cer.pt`, `best_model_loss.pt`, `last_model.pt`), and metric logging to `training_log.json`.
-* `scripts/evaluate.py`: Evaluation engine supporting single-checkpoint testing and `--compare` side-by-side benchmarking.
-* `run_all.ps1`: Automated PowerShell orchestrator running Baseline training, Baseline testing, CLAHE training, and final comparative evaluation.
+### Infrastructure & Developer Tools
+<p align="left">
+  <a href="https://www.docker.com" target="_blank" rel="noreferrer">
+    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" alt="Docker" width="40" height="40"/>
+  </a>
+  <a href="https://developer.nvidia.com/cuda-toolkit" target="_blank" rel="noreferrer">
+    <img src="https://img.shields.io/badge/CUDA-11.8-76B900?style=for-the-badge&logo=nvidia&logoColor=white" alt="CUDA 11.8" height="36"/>
+  </a>
+  <a href="https://git-scm.com" target="_blank" rel="noreferrer">
+    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Git" width="40" height="40"/>
+  </a>
+  <a href="https://learn.microsoft.com/en-us/powershell/" target="_blank" rel="noreferrer">
+    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/powershell/powershell-original.svg" alt="PowerShell" width="40" height="40"/>
+  </a>
+</p>
 
 ---
 
-## 4. Experimental Results Checkpoint
+## Documentation Index
 
-### Run 1: Initial Subset (8,176 Lines)
-* Baseline Test: CER 68.97%, WER 107.15%, Exact Match 0.22%
-* CLAHE Test: CER 69.65%, WER 106.03%, Exact Match 0.22%
-
-### Run 2: Full Dataset (24,149 Lines, 177 Vocab Classes)
-* Baseline Test: CER 73.63%, WER 103.08%, Exact Match 0.13%
-* CLAHE Test: CER 73.26%, WER 101.08%, Exact Match 0.38%
-* **Outcome:** CLAHE outperformed Baseline across all metrics on the full dataset (lower CER, lower WER, and higher exact match).
+| # | Section | Link | What's Inside |
+| :-: | :--- | :--- | :--- |
+| **1** | **Setup & Usage** | [setup.md](setup.md) | Docker + CUDA setup, local/Colab usage, CLI commands, live inference demo, and script paths |
+| **2** | **Model Architecture** | [plan/architecture.md](plan/architecture.md) | 7-Layer VGG CNN + 2-Layer BiLSTM + CTC diagrams, tensor shapes, parameter counts, and RTL alignment |
+| **3** | **Metrics & Parameters** | [plan/metrics_and_parameters.md](plan/metrics_and_parameters.md) | Hyperparameters, Adam/AMP/CTC training controls, CER/WER/Exact Match formulas, and `config.json` schema |
+| **4** | **Dataset & Preprocessing** | [dataset/dataset.md](dataset/dataset.md) | Muharaf PAGE-XML extraction, 69-class Arabic normalization, CLAHE preview, splits, and JSON schemas |
+| **5** | **Results & Benchmarks** | [outputs/results.md](outputs/results.md) | Training 1–4 progression plots, Baseline vs. CLAHE test scores, qualitative samples, and `outputs/` JSONs |
 
 ---
 
-## 5. Next Planned Milestones
+## Final Results Snapshot (Test Split 2,306 Lines)
 
-1. **Vocabulary Cleaning:** Strip noisy Latin characters, control characters, and unneeded symbols, normalizing Arabic characters to reduce vocabulary from 177 to ~68 classes.
-2. **7-Layer VGG CNN:** Replace the shallow 3-layer CNN with a 7-layer deep feature extractor.
-3. **Image Height Upgrade:** Increase image height from 32 to 64 pixels to resolve Arabic dots and diacritics.
-4. **Batch Size Tuning:** Adjust batch size to 20 for optimal memory balance on the RTX 4070.
+| Pipeline | Test CER (↓) | Test WER (↓) | Exact Match (↑) | Latency | Best Val CER |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **Baseline (Grayscale)** | 14.93% | 49.42% | 7.98% | 37.82 ms/img | 14.06% *(Ep 17)* |
+| **Enhanced (CLAHE)** | **14.72%** | **48.54%** | **8.33%** | **25.24 ms/img** | **13.83%** *(Ep 20)* |
+
+![Training Progress Overview](outputs/plots/00_all_metrics_overview.png)
+
+> Fixing **Right-to-Left (RTL) horizontal mirroring** alongside the 7-layer VGG CNN (`H=64`) and 69-class clean Arabic vocabulary dropped Test CER from **73.26% → 14.72%** (~80% relative error reduction). See full analysis in [outputs/results.md](outputs/results.md).
+
+---
+
+## Repository Structure
+
+```text
+Human-Text-Recognition/
+├── README.md                          # Main project index & overview (this file)
+├── setup.md                           # Environment, Docker/CUDA & execution guide
+├── Dockerfile                         # PyTorch 2.1.2 + CUDA 11.8 runtime image
+├── docker-compose.yml                 # GPU container config (4 GB shared memory + volume mounts)
+├── requirements.txt                   # Python dependencies
+├── run_all.ps1                        # Automated Baseline + CLAHE + Test Comparison script
+│
+├── plan/                              # Architecture docs & pipeline diagrams
+│   ├── architecture.md                # Detailed CRNN-CTC architecture & layer specs
+│   ├── metrics_and_parameters.md      # Training hyperparameters & evaluation metrics
+│   ├── architecture.txt               # Text-based pipeline sketch
+│   ├── Baseline-vs-Enhanced-Pipeline-Overview.jpg
+│   └── CRNN-CTC-Architecture.jpg
+│
+├── dataset/                           # Dataset docs, sample pages & generated annotations
+│   ├── dataset.md                     # Muharaf dataset, preprocessing & JSON schemas
+│   ├── example_annotations.json       # Sample structure of annotations.json
+│   ├── middle_milestone_preview.png   # Raw vs. Grayscale vs. CLAHE visual preview
+│   └── data/                          # Sample raw Muharaf pages (.jpg, .xml, .json)
+│
+├── scripts/                           # Modular Python pipeline
+│   ├── data_preparing.py              # PAGE-XML parser, polygon line cropper & 80/10/10 splitter
+│   ├── vocab.py                       # Arabic text normalization & 69-class CTC tokenizer
+│   ├── image_Preprocessing.py         # CLAHE, RTL flip, H=64 dataset loader & BucketBatchSampler
+│   ├── model.py                       # 7-Layer VGG CNN + 2-Layer BiLSTM + Linear CRNN (8.66M params)
+│   ├── metrics.py                     # Fast Levenshtein CER, WER & Exact Match (rapidfuzz)
+│   ├── train.py                       # AMP FP16 training loop, early stopping & JSON logger
+│   ├── evaluate.py                    # Single-model & --compare test benchmark engine
+│   ├── predict.py                     # Standalone CLI inference with auto-cropping
+│   ├── final_milestone.py             # Dataset stats & preprocessing visualization script
+│   └── plot_training_comparison.py    # Generates comparison plots in outputs/plots/
+│
+└── outputs/                           # Saved logs, plots, screenshots & benchmarks
+    ├── results.md                     # Full results report & experiment evolution
+    ├── comparative_benchmark.json     # Final Baseline vs. CLAHE test evaluation report
+    ├── evaluation_normal.json         # Final Baseline test report
+    ├── evaluation_clahe.json          # Final CLAHE test report
+    ├── plots/                         # High-res metric comparison charts (00–04)
+    ├── screenshots/                   # Terminal run logs & live inference screenshots
+    └── runs/                          # Per-run config.json, vocab.json & training_log.json
+```

@@ -3,166 +3,166 @@
   "split": "test",
   "use_clahe": false,
   "summary": {
-    "loss": 2.7521,
-    "cer": 0.7363,
-    "cer_percent": 73.63,
-    "wer": 1.0308,
-    "wer_percent": 103.08,
-    "exact_match": 0.0013,
-    "exact_match_percent": 0.13,
-    "total_samples": 2399,
-    "duration_sec": 104.61,
-    "avg_latency_ms_per_image": 43.61
+    "loss": 0.6352,
+    "cer": 0.1493,
+    "cer_percent": 14.93,
+    "wer": 0.4942,
+    "wer_percent": 49.42,
+    "exact_match": 0.0798,
+    "exact_match_percent": 7.98,
+    "total_samples": 2306,
+    "duration_sec": 87.21,
+    "avg_latency_ms_per_image": 37.82
   },
   "samples": [
     {
       "image": "dataset/images/SB1A_05v_line_0.png",
-      "ground_truth": "ان يحضر ان يفحص البول والدم من السكر ويجلب معه نتيجة الفحص",
-      "predicted": "ان ا الن ان الي ان ن الن ا لر",
-      "cer": 0.6724,
-      "wer": 0.9167,
+      "ground_truth": "ان يحضر ان يفحص البول والدم من السكر ويجلب معه نتيجه الفحص",
+      "predicted": "ان يحضر ان يخص البول والدم من السكر ويجلب معه \"نتجه الفحرص",
+      "cer": 0.0862,
+      "wer": 0.25,
       "exact_match": false
     },
     {
       "image": "dataset/images/SB1A_05v_line_1.png",
-      "ground_truth": "حتى تعرف كيف تداويه.. والراي عندي ان تعملي كل الوسائط حتى",
-      "predicted": "مقن لن الا الن الا ا اا ان ا",
-      "cer": 0.7368,
-      "wer": 1.0,
+      "ground_truth": "حتي تعرف كيف تداويه.. والراي عندي ان تعملي كل الوسائط حتي",
+      "predicted": "حتي تعرف كيف تداويه .. والراي عندي ان تعملي كل الوسائط حتي",
+      "cer": 0.0175,
+      "wer": 0.1818,
       "exact_match": false
     },
     {
       "image": "dataset/images/SB1A_05v_line_2.png",
-      "ground_truth": "ياتي عندها لانها لما راته صارت تبكي من حالته وتاثرت كثيراً",
-      "predicted": "ا اة ا ن ان ن ا  ا.",
-      "cer": 0.7414,
-      "wer": 1.0,
+      "ground_truth": "ياتي عندها لانها لما راته صارت تبكي من حالته وتاثرت كثيرا",
+      "predicted": "ياتي عندها لانهالا رانه صارت بتكي من حالته وتاثرت كثيرا",
+      "cer": 0.0877,
+      "wer": 0.3636,
       "exact_match": false
     },
     {
       "image": "dataset/images/SB1A_05v_line_3.png",
-      "ground_truth": "وقالت يجب ان يحضر عندها من كل بد حتى تشفيه بيصير كالاسد لا يهاب",
-      "predicted": "ون الان ن اي اي ان اي ي ية",
-      "cer": 0.7619,
-      "wer": 1.0,
+      "ground_truth": "وقالت يجب ان يحضر عندها من كل بد حتي تشفيه بيصير كالاسد لا يهاب",
+      "predicted": "وقالت يجب ان يحضر عندها من كل بوحتي تشغيه فنصير كا لاسد لا ياب",
+      "cer": 0.1111,
+      "wer": 0.4286,
       "exact_match": false
     },
     {
       "image": "dataset/images/SB1A_05v_line_4.png",
-      "ground_truth": "احداً ...",
-      "predicted": "اعا..",
-      "cer": 0.5556,
+      "ground_truth": "احدا ...",
+      "predicted": "احدا...",
+      "cer": 0.125,
       "wer": 1.0,
       "exact_match": false
     },
     {
       "image": "dataset/images/SB1A_05v_line_5.png",
-      "ground_truth": "واما السيدة برث امراة اخيكم فمسالتها بسيطة جدا فهي تشفى",
-      "predicted": "وا ان ن ان ان ان س ",
-      "cer": 0.7455,
-      "wer": 1.0,
+      "ground_truth": "واما السيده برث امراه اخيكم فمسالتها بسيطه جدا فهي تشفي",
+      "predicted": "والااليده برث اره اضيكم فسالتهابسيطه جدا قهي تشفي",
+      "cer": 0.1636,
+      "wer": 0.7,
       "exact_match": false
     },
     {
       "image": "dataset/images/SB1A_05v_line_6.png",
-      "ground_truth": "حالاً وفي اقرب فرصة اخبرها ما يجب عليها ان تعمله وقد دفعت",
-      "predicted": "ع ا ن ان ن ان ان ا ",
-      "cer": 0.7895,
-      "wer": 0.9167,
-      "exact_match": false
+      "ground_truth": "حالا وفي اقرب فرصه اخبرها ما يجب عليها ان تعمله وقد دفعت",
+      "predicted": "حالا وفي اقرب فرصه اخبرها ما يجب عليها ان تعمله وقد دفعت",
+      "cer": 0.0,
+      "wer": 0.0,
+      "exact_match": true
     },
     {
       "image": "dataset/images/SB1A_05v_line_7.png",
       "ground_truth": "عنها ثلاث جنيهات ...",
-      "predicted": "من   . ..",
-      "cer": 0.7,
-      "wer": 1.0,
-      "exact_match": false
+      "predicted": "عنها ثلاث جنيهات ...",
+      "cer": 0.0,
+      "wer": 0.0,
+      "exact_match": true
     },
     {
       "image": "dataset/images/SB1A_05v_line_8.png",
       "ground_truth": "انا اليوم موجود في دير المخلص وبعد عيد الرب اي عيد التجلي ساذهب",
-      "predicted": "ا ا ا الان الان الان الي الاي الاي الي",
-      "cer": 0.6508,
-      "wer": 1.0,
+      "predicted": "اناال اليومد في در الخلص وبع عيد الرب اي عيد النجلي ساذه",
+      "cer": 0.1905,
+      "wer": 0.6154,
       "exact_match": false
     },
     {
       "image": "dataset/images/SB1A_05v_line_9.png",
-      "ground_truth": "الى بيروت واشاهد اهلي واقاربي",
-      "predicted": "ال    وي",
-      "cer": 0.7241,
-      "wer": 1.0,
+      "ground_truth": "الي بيروت واشاهد اهلي واقاربي",
+      "predicted": "الي بدوت واتا حداهلي واقاربي",
+      "cer": 0.2069,
+      "wer": 0.6,
       "exact_match": false
     },
     {
       "image": "dataset/images/SB1A_05v_line_10.png",
-      "ground_truth": "سلامي الخصوصي الى الست اسما ثم الى الست ماري الشاوي واولغا",
-      "predicted": "م ا ا ا ن ا ا ا اا",
-      "cer": 0.7069,
-      "wer": 1.0,
+      "ground_truth": "سلامي الخصوصي الي الست اسما ثم الي الست ماري الشاوي واولغا",
+      "predicted": "سلامي الحضوص الي الت اسما ثم الي الست ماري الشاوي واولغا",
+      "cer": 0.069,
+      "wer": 0.1818,
       "exact_match": false
     },
     {
       "image": "dataset/images/SB1A_05v_line_11.png",
-      "ground_truth": "والى كل من يسالكم عني ..",
-      "predicted": "وال ا ن ..",
-      "cer": 0.5833,
-      "wer": 0.8333,
+      "ground_truth": "والي كل من يسالكم عني ..",
+      "predicted": "والي كل من يسالكم عني..",
+      "cer": 0.0417,
+      "wer": 0.3333,
       "exact_match": false
     },
     {
       "image": "dataset/images/SB1A_05v_line_12.png",
-      "ground_truth": "ان اردتم ان تكتبوا لي فاكتبوا الى دير المخلص .. الاب بولس",
-      "predicted": "ان  ا ا. ان ا ا ا الو",
-      "cer": 0.6842,
-      "wer": 0.9167,
+      "ground_truth": "ان اردتم ان تكتبوا لي فاكتبوا الي دير المخلص .. الاب بولس",
+      "predicted": "ان اردتم ان تكتبوالي فاكتبوا الي دير المحخلص . . الاب بولس",
+      "cer": 0.0526,
+      "wer": 0.4167,
       "exact_match": false
     },
     {
       "image": "dataset/images/SB1A_05v_line_13.png",
-      "ground_truth": "المنذر – دير المخلص - صيدا",
-      "predicted": "ال اا ا يا",
-      "cer": 0.6923,
-      "wer": 1.0,
+      "ground_truth": "المنذر دير المخلص - صيدا",
+      "predicted": "المنذر - وي المخلص . صيدا",
+      "cer": 0.2083,
+      "wer": 0.6,
       "exact_match": false
     },
     {
       "image": "dataset/images/SB1A_05v_line_14.png",
       "ground_truth": "اذكروني في صلواتكم واسلموا لصديقكم",
-      "predicted": "الن ن اان ان اان ويم",
-      "cer": 0.7059,
-      "wer": 1.2,
+      "predicted": "اذكروني في صلواتكم واسلوا لصديقكم",
+      "cer": 0.0294,
+      "wer": 0.2,
       "exact_match": false
     },
     {
       "image": "dataset/images/SB1A_05v_line_15.png",
       "ground_truth": "الاب بولس المنذر",
-      "predicted": "الدل ال",
-      "cer": 0.625,
-      "wer": 1.0,
-      "exact_match": false
+      "predicted": "الاب بولس المنذر",
+      "cer": 0.0,
+      "wer": 0.0,
+      "exact_match": true
     },
     {
       "image": "dataset/images/SB1A_05v_line_16.png",
       "ground_truth": "المخلصي",
-      "predicted": "المويس",
-      "cer": 0.5714,
+      "predicted": "الخلصي",
+      "cer": 0.1429,
       "wer": 1.0,
       "exact_match": false
     },
     {
       "image": "dataset/images/KEllis2020-138b_line_0.png",
       "ground_truth": "تموز",
-      "predicted": "وغد",
-      "cer": 1.0,
-      "wer": 1.0,
-      "exact_match": false
+      "predicted": "تموز",
+      "cer": 0.0,
+      "wer": 0.0,
+      "exact_match": true
     },
     {
       "image": "dataset/images/KEllis2020-138b_line_1.png",
       "ground_truth": "١٩٧٢",
-      "predicted": "١٨٨ي",
+      "predicted": "٩٦",
       "cer": 0.75,
       "wer": 1.0,
       "exact_match": false
@@ -178,81 +178,81 @@
     {
       "image": "dataset/images/KEllis2020-138b_line_3.png",
       "ground_truth": "كيف حالك يا حبيبي انشالله تكون مبسوط",
-      "predicted": "بي ا ال ا الان ال ا وا",
-      "cer": 0.6389,
-      "wer": 1.1429,
+      "predicted": "فيق حالك يا حبيبي انثاالله تكون مسوط",
+      "cer": 0.1389,
+      "wer": 0.4286,
       "exact_match": false
     },
     {
       "image": "dataset/images/KEllis2020-138b_line_4.png",
-      "ground_truth": "انا مرسلة لك بنطلون انشالله يعجبك",
-      "predicted": "ا اا ا ان ال  ",
-      "cer": 0.7273,
-      "wer": 1.0,
+      "ground_truth": "انا مرسله لك بنطلون انشالله يعجبك",
+      "predicted": "انا مرسله لك بنطلون انشا الله بيعحيك",
+      "cer": 0.1515,
+      "wer": 0.5,
       "exact_match": false
     },
     {
       "image": "dataset/images/KEllis2020-138b_line_5.png",
-      "ground_truth": "ودمت الى امك المشتاقة اليك",
-      "predicted": "و  ال ا االا",
-      "cer": 0.6154,
+      "ground_truth": "ودمت الي امك المشتاقه اليك",
+      "predicted": "ودمت الي امك المشتاقه اليل",
+      "cer": 0.0385,
+      "wer": 0.2,
+      "exact_match": false
+    },
+    {
+      "image": "dataset/images/kc0066_01_01_1873diary_171_line_0.png",
+      "ground_truth": "في بحر سنه ١٠٦ اشترينا قطعه",
+      "predicted": "في بمرسنه ١٩٦ اشدرينا قطع",
+      "cer": 0.1852,
+      "wer": 0.8333,
+      "exact_match": false
+    },
+    {
+      "image": "dataset/images/kc0066_01_01_1873diary_171_line_1.png",
+      "ground_truth": "ارض في كبيا دلمونتي زاويه حولها ٠",
+      "predicted": "ارض في كبيا دل منوست زاويه خويها ٣٠",
+      "cer": 0.2121,
+      "wer": 0.5714,
+      "exact_match": false
+    },
+    {
+      "image": "dataset/images/kc0066_01_01_1873diary_171_line_2.png",
+      "ground_truth": "مترا علي شارع لاس بالماس العريض وعرضها",
+      "predicted": "قدا علي شارع لاس بالاس بعريض وعضها",
+      "cer": 0.1842,
+      "wer": 0.5714,
+      "exact_match": false
+    },
+    {
+      "image": "dataset/images/kc0066_01_01_1873diary_171_line_3.png",
+      "ground_truth": "٠ مترا علي شارع خزال باس اكمله",
+      "predicted": "٣ مكرا علي شاهع خدال باس الحله",
+      "cer": 0.2,
+      "wer": 0.7143,
+      "exact_match": false
+    },
+    {
+      "image": "dataset/images/kc0066_01_01_1873diary_171_line_4.png",
+      "ground_truth": "تسعمئه او الف ومئه وخمس وعشرون",
+      "predicted": "تسعمثه متثمن المت ريال وخمسه وعشرون",
+      "cer": 0.4333,
+      "wer": 0.8333,
+      "exact_match": false
+    },
+    {
+      "image": "dataset/images/kc0066_01_01_1873diary_171_line_5.png",
+      "ground_truth": "سنتيمترا او الف ومئه وخمسه وعشرون",
+      "predicted": "نييمد او الف ومته وقمسه وعشرون",
+      "cer": 0.2121,
+      "wer": 0.5,
+      "exact_match": false
+    },
+    {
+      "image": "dataset/images/kc0066_01_01_1873diary_171_line_6.png",
+      "ground_truth": "مترا . وشارطنا ديونسيدايديا عمه",
+      "predicted": "قدا. وشارطنا ديونسيوير يريا عم",
+      "cer": 0.3226,
       "wer": 1.0,
-      "exact_match": false
-    },
-    {
-      "image": "dataset/images/KEllis2020-138b_line_6.png",
-      "ground_truth": "Hi",
-      "predicted": "مى",
-      "cer": 1.0,
-      "wer": 1.0,
-      "exact_match": false
-    },
-    {
-      "image": "dataset/images/KEllis2020-138b_line_7.png",
-      "ground_truth": "Hope you receive this pants",
-      "predicted": "Iae i aii ha se",
-      "cer": 0.7407,
-      "wer": 1.0,
-      "exact_match": false
-    },
-    {
-      "image": "dataset/images/KEllis2020-138b_line_8.png",
-      "ground_truth": "its a summer material",
-      "predicted": "Wt ae o oe oi",
-      "cer": 0.7143,
-      "wer": 1.25,
-      "exact_match": false
-    },
-    {
-      "image": "dataset/images/KEllis2020-138b_line_9.png",
-      "ground_truth": "I hope that fit",
-      "predicted": "a tarl t",
-      "cer": 0.7333,
-      "wer": 1.0,
-      "exact_match": false
-    },
-    {
-      "image": "dataset/images/KEllis2020-138b_line_10.png",
-      "ground_truth": "Sorry I wasnt home when",
-      "predicted": "at  l  n  ",
-      "cer": 0.7826,
-      "wer": 1.0,
-      "exact_match": false
-    },
-    {
-      "image": "dataset/images/KEllis2020-138b_line_11.png",
-      "ground_truth": "you called",
-      "predicted": "Krore oii",
-      "cer": 1.0,
-      "wer": 1.0,
-      "exact_match": false
-    },
-    {
-      "image": "dataset/images/KEllis2020-138b_line_12.png",
-      "ground_truth": "Freeda's coming tonight",
-      "predicted": "Waitht * io  ol",
-      "cer": 0.8261,
-      "wer": 1.3333,
       "exact_match": false
     }
   ]

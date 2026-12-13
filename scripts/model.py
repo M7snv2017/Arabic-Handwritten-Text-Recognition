@@ -18,37 +18,56 @@ class CRNN(nn.Module):
     4. Linear Classifier:
        - Projects recurrent hidden states to character class logits (including CTC blank at 0).
     """
-    def __init__(self, vocab_size: int, img_height: int = 32, hidden_size: int = 256):
+    def __init__(self, vocab_size: int, img_height: int = 64, hidden_size: int = 256):
         super(CRNN, self).__init__()
         self.vocab_size = vocab_size
         self.img_height = img_height
         self.hidden_size = hidden_size
         
-        # 1. CNN Visual Feature Extractor
+        # 1. 7-Layer VGG-Style CNN Visual Feature Extractor
         self.cnn = nn.Sequential(
-            # Stage 1: (B, 1, 32, W) -> (B, 64, 16, W/2)
+            # Stage 1: (B, 1, H, W) -> (B, 64, H/2, W/2)
             nn.Conv2d(1, 64, kernel_size=3, stride=1, padding=1),
+            nn.BatchNorm2d(64),
+            nn.ReLU(inplace=True),
+
+            nn.Conv2d(64, 64, kernel_size=3, stride=1, padding=1),
             nn.BatchNorm2d(64),
             nn.ReLU(inplace=True),
             nn.MaxPool2d(kernel_size=2, stride=2),
             
-            # Stage 2: (B, 64, 16, W/2) -> (B, 128, 8, W/4)
+            # Stage 2: (B, 64, H/2, W/2) -> (B, 128, H/4, W/4)
             nn.Conv2d(64, 128, kernel_size=3, stride=1, padding=1),
+            nn.BatchNorm2d(128),
+            nn.ReLU(inplace=True),
+            
+            nn.Conv2d(128, 128, kernel_size=3, stride=1, padding=1),
             nn.BatchNorm2d(128),
             nn.ReLU(inplace=True),
             nn.MaxPool2d(kernel_size=2, stride=2),
             
-            # Stage 3: (B, 128, 8, W/4) -> (B, 256, 4, W/4)
+            # Stage 3: (B, 128, H/4, W/4) -> (B, 256, H/8, W/4) - Asymmetric pooling preserves sequence width
             nn.Conv2d(128, 256, kernel_size=3, stride=1, padding=1),
             nn.BatchNorm2d(256),
             nn.ReLU(inplace=True),
-            nn.MaxPool2d(kernel_size=(2, 1), stride=(2, 1)) # Collapse height, preserve width
+            
+            nn.Conv2d(256, 256, kernel_size=3, stride=1, padding=1),
+            nn.BatchNorm2d(256),
+            nn.ReLU(inplace=True),
+            nn.MaxPool2d(kernel_size=(2, 1), stride=(2, 1)),
+            
+            # Stage 4: (B, 256, H/8, W/4) -> (B, 512, H/16, W/4)
+            nn.Conv2d(256, 512, kernel_size=3, stride=1, padding=1),
+            nn.BatchNorm2d(512),
+            nn.ReLU(inplace=True),
+            nn.MaxPool2d(kernel_size=(2, 1), stride=(2, 1))
         )
         
         # Calculate feature dimension entering the RNN
-        cnn_out_height = img_height // 8 # 32 // 8 = 4
-        cnn_out_channels = 256
-        rnn_input_size = cnn_out_channels * cnn_out_height # 256 * 4 = 1024
+        # For img_height=64: 64 // 16 = 4. Channels = 512. Input size = 512 * 4 = 2048
+        cnn_out_height = max(1, img_height // 16)
+        cnn_out_channels = 512
+        rnn_input_size = cnn_out_channels * cnn_out_height
         
         # 2. 2-Layer BiLSTM for Sequence Modeling
         self.rnn = nn.LSTM(

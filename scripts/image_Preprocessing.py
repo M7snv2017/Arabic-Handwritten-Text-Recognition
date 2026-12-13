@@ -1,10 +1,18 @@
 import os
 import cv2
 import json
+import random
 import torch
 import numpy as np
 from typing import List, Dict, Any, Optional
-from torch.utils.data import Dataset
+from torch.utils.data import Dataset, Sampler
+from vocab import clean_arabic_text
+
+ARABIC_RANGE = ("\u0600", "\u06FF")
+
+def has_arabic(text: str) -> bool:
+    """True if the raw transcription contains at least one Arabic character."""
+    return any(ARABIC_RANGE[0] <= ch <= ARABIC_RANGE[1] for ch in text)
 
 def apply_clahe(img: np.ndarray) -> np.ndarray:
     """
@@ -38,14 +46,20 @@ class MuharafDataset(Dataset):
         json_path: str,
         split: str = "train",
         use_clahe: bool = False,
-        img_height: int = 32,
-        vocab = None
+        img_height: int = 64,
+        vocab = None,
+        rtl_flip: bool = True,
+        max_samples: Optional[int] = None
     ):
         self.json_path = json_path
         self.split = split
         self.use_clahe = use_clahe
         self.img_height = img_height
         self.vocab = vocab
+        # Arabic is written right-to-left but labels are stored in logical order.
+        # CTC needs time steps (image columns) in the same order as the label,
+        # so the image is mirrored horizontally to read right-to-left.
+        self.rtl_flip = rtl_flip
         self.samples = []
         
         base_dir = os.path.dirname(os.path.abspath(json_path))
@@ -62,15 +76,38 @@ class MuharafDataset(Dataset):
         if split in data:
             for page in data[split]:
                 for line in page.get("lines", []):
-                    # Resolve full image path
+                    raw_text = line.get("text", "")
+                    # Skip page IDs / Latin-only headers (e.g. 'YS-4A-011H'): cleaning
+                    # would strip the letters and leave a label that no longer matches the image
+                    if not has_arabic(raw_text):
+                        continue
                     raw_img_path = line.get("image_path", "")
                     resolved_img_path = resolve_path(raw_img_path, project_root)
+                    cleaned_text = clean_arabic_text(raw_text)
                     
-                    self.samples.append({
-                        "image_path": resolved_img_path,
-                        "label_path": line.get("label_path", ""),
-                        "text": line.get("text", "").strip()
-                    })
+                    # Keep samples with at least 2 valid characters
+                    if len(cleaned_text) >= 2:
+                        self.samples.append({
+                            "image_path": resolved_img_path,
+                            "label_path": line.get("label_path", ""),
+                            "text": cleaned_text
+                        })
+
+        if max_samples is not None:
+            self.samples = self.samples[:max_samples]
+
+        # Approximate resized widths (from image headers) for width-bucketed batching
+        self.widths = [self._estimate_width(s) for s in self.samples]
+
+    def _estimate_width(self, sample: Dict[str, Any]) -> int:
+        min_w = max(16, len(sample["text"]) * 4 + 4)
+        try:
+            from PIL import Image
+            with Image.open(sample["image_path"]) as im:
+                w, h = im.size
+            return max(min_w, int(w * self.img_height / max(1, h)))
+        except Exception:
+            return min_w
 
     def __len__(self) -> int:
         return len(self.samples)
@@ -101,6 +138,9 @@ class MuharafDataset(Dataset):
         new_w = max(new_w, min_width_for_ctc)
         
         img = cv2.resize(img, (new_w, self.img_height), interpolation=cv2.INTER_AREA)
+        
+        if self.rtl_flip:
+            img = cv2.flip(img, 1)
         
         # Normalize pixel values to [0.0, 1.0]
         # In Muharaf, background is white (1.0) and ink is dark (~0.0)
@@ -134,9 +174,10 @@ def htr_collate_fn(batch: List[Dict[str, Any]]) -> Dict[str, Any]:
     """
     batch_size = len(batch)
     max_w = max(item["image"].shape[2] for item in batch)
+    htr_h = batch[0]["image"].shape[1]
     
     # Pad images on the right with 1.0 (white background)
-    padded_images = torch.ones((batch_size, 1, 32, max_w), dtype=torch.float32)
+    padded_images = torch.ones((batch_size, 1, htr_h, max_w), dtype=torch.float32)
     
     input_lengths = []
     texts = []
@@ -184,3 +225,31 @@ def htr_collate_fn(batch: List[Dict[str, Any]]) -> Dict[str, Any]:
         result["target_lengths"] = target_lengths_tensor
         
     return result
+
+
+class BucketBatchSampler(Sampler):
+    """
+    Groups samples of similar width into the same batch to minimise padding.
+    Shuffles inside large width-sorted chunks, then shuffles batch order each epoch.
+    """
+    def __init__(self, widths: List[int], batch_size: int, shuffle: bool = True, chunk_batches: int = 50, seed: int = 42):
+        self.widths = widths
+        self.batch_size = batch_size
+        self.shuffle = shuffle
+        self.chunk_size = batch_size * chunk_batches
+        self.rng = random.Random(seed)
+
+    def __iter__(self):
+        indices = list(range(len(self.widths)))
+        if self.shuffle:
+            self.rng.shuffle(indices)
+        batches = []
+        for start in range(0, len(indices), self.chunk_size):
+            chunk = sorted(indices[start:start + self.chunk_size], key=lambda i: self.widths[i])
+            batches.extend(chunk[i:i + self.batch_size] for i in range(0, len(chunk), self.batch_size))
+        if self.shuffle:
+            self.rng.shuffle(batches)
+        return iter(batches)
+
+    def __len__(self) -> int:
+        return (len(self.widths) + self.batch_size - 1) // self.batch_size

@@ -13,7 +13,7 @@ import torch.nn.functional as F
 from torch.utils.data import DataLoader
 
 from model import CRNN
-from image_Preprocessing import MuharafDataset, htr_collate_fn
+from image_Preprocessing import MuharafDataset, htr_collate_fn, BucketBatchSampler
 from vocab import CharVocab
 from metrics import MetricTracker
 
@@ -137,9 +137,13 @@ def train_epoch(
     vocab: CharVocab,
     epoch: int,
     total_epochs: int,
-    total_images: int
+    total_images: int,
+    scaler: "torch.cuda.amp.GradScaler" = None,
+    use_amp: bool = False,
+    metric_every: int = 20
 ) -> Dict[str, float]:
-    """Runs a single training epoch with live progress bar."""
+    """Runs a single training epoch with live progress bar.
+    Train CER/WER are estimated on every `metric_every`-th batch (decoding every batch is slow)."""
     model.train()
     tracker = MetricTracker()
     progress_bar = DynamicProgressBar(
@@ -149,42 +153,51 @@ def train_epoch(
     )
     
     for batch_idx, batch in enumerate(dataloader):
-        images = batch["images"].to(device)
-        targets = batch["targets"].to(device)
+        images = batch["images"].to(device, non_blocking=True)
+        targets = batch["targets"].to(device, non_blocking=True)
         input_lengths = batch["input_lengths"].to(device)
         target_lengths = batch["target_lengths"].to(device)
         texts = batch["texts"]
         batch_size = images.size(0)
         
-        optimizer.zero_grad()
+        optimizer.zero_grad(set_to_none=True)
         
-        # Forward pass: (B, seq_len, vocab_size)
-        logits = model(images)
+        # Forward pass in mixed precision: (B, seq_len, vocab_size)
+        with torch.autocast(device_type=device.type, dtype=torch.float16, enabled=use_amp):
+            logits = model(images)
         
-        # CTCLoss expects log_probs of shape (seq_len, batch_size, vocab_size)
-        log_probs = F.log_softmax(logits, dim=-1).permute(1, 0, 2)
-        
+        # CTC loss is computed in FP32 for numerical stability
+        log_probs = F.log_softmax(logits.float(), dim=-1).permute(1, 0, 2)
         loss = criterion(log_probs, targets, input_lengths, target_lengths)
         
         # Check for non-finite loss
         if not torch.isfinite(loss):
             print(f"\n[Warning] Non-finite loss encountered at batch {batch_idx + 1}. Skipping step.")
             continue
-            
-        loss.backward()
         
-        # Clip gradient norm to avoid exploding gradients in BiLSTM
-        torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=5.0)
-        optimizer.step()
+        if scaler is not None and use_amp:
+            scaler.scale(loss).backward()
+            scaler.unscale_(optimizer)
+            # Clip gradient norm to avoid exploding gradients in BiLSTM
+            torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=5.0)
+            scaler.step(optimizer)
+            scaler.update()
+        else:
+            loss.backward()
+            torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=5.0)
+            optimizer.step()
         
-        # Greedy decode for live metric tracking
-        decoded_preds = model.decode_greedy(logits, vocab)
-        tracker.update(loss=loss.item(), preds=decoded_preds, targets=texts)
+        loss_val = loss.item()
+        if batch_idx % metric_every == 0:
+            decoded_preds = model.decode_greedy(logits, vocab)
+            tracker.update(loss=loss_val, preds=decoded_preds, targets=texts)
+        else:
+            tracker.update(loss=loss_val)
         
         # Update dynamic progress bar
         progress_bar.update(
             batch_size=batch_size,
-            batch_loss=loss.item(),
+            batch_loss=loss_val,
             avg_loss=tracker.avg_loss,
             cer=tracker.cer,
             acc=tracker.exact_match
@@ -222,7 +235,7 @@ def evaluate_epoch(
             batch_size = images.size(0)
             
             logits = model(images)
-            log_probs = F.log_softmax(logits, dim=-1).permute(1, 0, 2)
+            log_probs = F.log_softmax(logits.float(), dim=-1).permute(1, 0, 2)
             loss = criterion(log_probs, targets, input_lengths, target_lengths)
             
             loss_val = loss.item() if torch.isfinite(loss) else 0.0
@@ -297,31 +310,35 @@ def train(args):
         split="train",
         use_clahe=args.use_clahe,
         img_height=args.img_height,
-        vocab=vocab
+        vocab=vocab,
+        rtl_flip=not args.no_rtl_flip,
+        max_samples=args.max_samples
     )
-    val_dataset = MuharafDataset(
+    # Sanity-check mode: validate on the same samples we train on (model should overfit them)
+    val_dataset = train_dataset if args.max_samples else MuharafDataset(
         json_path=args.annotations_path,
         split="val",
         use_clahe=args.use_clahe,
         img_height=args.img_height,
-        vocab=vocab
+        vocab=vocab,
+        rtl_flip=not args.no_rtl_flip
     )
     
-    train_loader = DataLoader(
-        train_dataset,
-        batch_size=args.batch_size,
-        shuffle=True,
+    loader_kwargs = dict(
         collate_fn=htr_collate_fn,
         num_workers=args.num_workers,
-        pin_memory=torch.cuda.is_available()
+        pin_memory=torch.cuda.is_available(),
+        persistent_workers=args.num_workers > 0
+    )
+    train_loader = DataLoader(
+        train_dataset,
+        batch_sampler=BucketBatchSampler(train_dataset.widths, args.batch_size, shuffle=True, seed=args.seed),
+        **loader_kwargs
     )
     val_loader = DataLoader(
         val_dataset,
-        batch_size=args.batch_size,
-        shuffle=False,
-        collate_fn=htr_collate_fn,
-        num_workers=args.num_workers,
-        pin_memory=torch.cuda.is_available()
+        batch_sampler=BucketBatchSampler(val_dataset.widths, args.batch_size, shuffle=False),
+        **loader_kwargs
     )
 
     # 4. Device and Model Initialization
@@ -334,6 +351,8 @@ def train(args):
         optimizer, mode="min", factor=0.5, patience=3, verbose=True
     )
     criterion = nn.CTCLoss(blank=vocab.BLANK_IDX, zero_infinity=True)
+    use_amp = device.type == "cuda" and not args.no_amp
+    scaler = torch.cuda.amp.GradScaler(enabled=use_amp)
 
     # Print Clean Startup Banner
     print_training_header(model, device, vocab, len(train_dataset), len(val_dataset), args, run_dir)
@@ -353,6 +372,9 @@ def train(args):
         "hidden_size": args.hidden_size,
         "train_samples": len(train_dataset),
         "val_samples": len(val_dataset),
+        "rtl_flip": not args.no_rtl_flip,
+        "amp": use_amp,
+        "patience": args.patience,
         "device": str(device)
     }
     with open(os.path.join(run_dir, "config.json"), "w", encoding="utf-8") as f:
@@ -365,6 +387,7 @@ def train(args):
     best_summary = {}
 
     training_history = []
+    epochs_without_improvement = 0
 
     # 6. Epoch Training Loop
     for epoch in range(1, args.epochs + 1):
@@ -380,7 +403,9 @@ def train(args):
             vocab=vocab,
             epoch=epoch,
             total_epochs=args.epochs,
-            total_images=len(train_dataset)
+            total_images=len(train_dataset),
+            scaler=scaler,
+            use_amp=use_amp
         )
         
         # --- Part 1: Evaluate (Validation) ---
@@ -427,12 +452,13 @@ def train(args):
             )
             saved_checkpoints_info.append("BEST Val CER (best_model_cer.pt)")
             
-            # Save standard checkpoint name for project milestone compatibility
+            # Save standard checkpoint name for project milestone compatibility (skipped in sanity mode)
             compat_filename = "best_clahe.pt" if args.use_clahe else "best_normal.pt"
             compat_path = os.path.join("dataset", compat_filename)
             try:
-                save_checkpoint(compat_path, model, optimizer, epoch, val_metrics, config)
-                save_checkpoint(os.path.join(args.output_dir, compat_filename), model, optimizer, epoch, val_metrics, config)
+                if not args.max_samples:
+                    save_checkpoint(compat_path, model, optimizer, epoch, val_metrics, config)
+                    save_checkpoint(os.path.join(args.output_dir, compat_filename), model, optimizer, epoch, val_metrics, config)
             except Exception:
                 pass
 
@@ -470,9 +496,11 @@ def train(args):
         saved_checkpoints_info.append("Latest (last_model.pt)")
 
         # Record full history for this epoch
+        current_lr = optimizer.param_groups[0]["lr"]
         epoch_record = {
             "epoch": epoch,
             "duration_seconds": round(epoch_duration, 2),
+            "learning_rate": current_lr,
             "train": train_metrics,
             "val": val_metrics,
             "ratios": {
@@ -499,12 +527,24 @@ def train(args):
         # Print end-of-epoch summary card
         mins, secs = divmod(int(epoch_duration), 60)
         print("-" * 70)
-        print(f" Epoch {epoch}/{args.epochs} Summary [Duration: {mins:02d}m {secs:02d}s]")
+        print(f" Epoch {epoch}/{args.epochs} Summary [Duration: {mins:02d}m {secs:02d}s | LR: {current_lr:.6f}]")
         print(f"   Train -> Loss: {train_metrics['loss']:.4f} | CER: {train_metrics['cer_percent']}% | Acc: {train_metrics['exact_match_percent']}% | WER: {train_metrics['wer_percent']}%")
         print(f"   Val   -> Loss: {val_metrics['loss']:.4f} | CER: {val_metrics['cer_percent']}% | Acc: {val_metrics['exact_match_percent']}% | WER: {val_metrics['wer_percent']}%")
         print(f"   Ratios-> Val/Train Loss: {val_to_train_loss_ratio:.2f}x | Val/Train CER: {val_to_train_cer_ratio:.2f}x")
         print(f"   Saved -> {', '.join(saved_checkpoints_info)}")
         print("-" * 70 + "\n")
+
+        # Dynamic early stop check (allows external graceful termination at any epoch)
+        if os.path.exists("STOP_TRAINING") or os.path.exists(os.path.join(run_dir, "STOP")):
+            print(f"\n[Early Stop Triggered] Found stop flag. Gracefully ending training loop at epoch {epoch}.")
+            break
+
+        # Early stopping when validation CER stops improving
+        epochs_without_improvement = 0 if is_best_cer else epochs_without_improvement + 1
+        if args.patience > 0 and epochs_without_improvement >= args.patience:
+            print(f"\n[Early Stop] Val CER has not improved for {args.patience} epochs. Best: "
+                  f"{best_val_cer * 100:.2f}% at epoch {best_summary['best_cer']['epoch']}.")
+            break
 
     print("\n" + "=" * 70)
     print(f" Training Successfully Completed! All artifacts saved to:\n {run_dir}")
@@ -517,14 +557,18 @@ def parse_args():
     parser.add_argument("--output-dir", type=str, default="outputs/runs", help="Base directory for run outputs")
     parser.add_argument("--use-clahe", action="store_true", help="Enable CLAHE contrast enhancement pipeline")
     parser.add_argument("--epochs", type=int, default=50, help="Number of training epochs (default: 50)")
-    parser.add_argument("--batch-size", type=int, default=32, help="Batch size for training and validation (default: 32)")
+    parser.add_argument("--batch-size", type=int, default=20, help="Batch size for training and validation (default: 20)")
     parser.add_argument("--lr", type=float, default=0.001, help="Initial learning rate")
-    parser.add_argument("--weight-decay", type=float, default=5e-5, help="Optimizer weight decay")
-    parser.add_argument("--img-height", type=int, default=32, help="Fixed image height (default: 32)")
+    parser.add_argument("--weight-decay", type=float, default=1e-5, help="Optimizer weight decay")
+    parser.add_argument("--img-height", type=int, default=64, help="Fixed image height (default: 64)")
     parser.add_argument("--hidden-size", type=int, default=256, help="BiLSTM hidden state size")
-    parser.add_argument("--num-workers", type=int, default=2, help="DataLoader worker processes")
+    parser.add_argument("--num-workers", type=int, default=6, help="DataLoader worker processes")
     parser.add_argument("--device", type=str, default="cuda", help="Device to use ('cuda' or 'cpu')")
     parser.add_argument("--seed", type=int, default=42, help="Random seed")
+    parser.add_argument("--patience", type=int, default=8, help="Early-stop after N epochs without val CER improvement (0 = off)")
+    parser.add_argument("--no-amp", action="store_true", help="Disable mixed-precision (FP16) training")
+    parser.add_argument("--no-rtl-flip", action="store_true", help="Disable right-to-left image mirroring (for ablation only)")
+    parser.add_argument("--max-samples", type=int, default=None, help="Sanity check: train AND validate on the first N train lines")
     return parser.parse_args()
 
 if __name__ == "__main__":

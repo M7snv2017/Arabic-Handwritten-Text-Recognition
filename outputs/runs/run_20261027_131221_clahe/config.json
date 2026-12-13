@@ -1,0 +1,16 @@
+{
+  "timestamp": "20261027_131221",
+  "run_dir": "outputs/runs/run_20261027_131221_clahe",
+  "pipeline_mode": "clahe",
+  "use_clahe": true,
+  "epochs": 50,
+  "batch_size": 20,
+  "lr": 0.001,
+  "weight_decay": 5e-05,
+  "vocab_size": 69,
+  "img_height": 64,
+  "hidden_size": 256,
+  "train_samples": 19035,
+  "val_samples": 2443,
+  "device": "cuda"
+}

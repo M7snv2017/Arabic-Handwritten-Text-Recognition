@@ -1,4 +1,6 @@
 # ignore in github
+__pycache__/
+*.pyc
 dataset/data/*
 dataset/images/*.png
 dataset/labels/*.txt
@@ -15,6 +17,8 @@ dataset/annotations.json
 !plan/*
 !outputs/*.json
 !outputs/runs/*/*.json
+!outputs/plots/*.png
+!outputs/screenshots/*
 
 !dataset/example_annotations.json
 !dataset/middle_milestone_preview.png
