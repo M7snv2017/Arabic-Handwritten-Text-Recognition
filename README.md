@@ -4,7 +4,8 @@ An end-to-end, segmentation-free **Deep Learning** pipeline for transcribing his
 The project systematically compares **Baseline (Grayscale)** against **Enhanced (CLAHE contrast enhancement)** preprocessing across 23,178 cleaned Arabic text lines.
 
 ---
-
+<a href="https://colab.research.google.com/drive/1YVlNcG3BABG4AgG9xACOZlgCVRXmBk83?usp=sharing"><h3>Try it in google colab</h3></a>
+---
 ## Tech Stack
 
 ### Languages, Deep Learning & Computer Vision
